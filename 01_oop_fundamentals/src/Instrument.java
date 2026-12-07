@@ -9,4 +9,8 @@ public abstract class Instrument {
     }
 
     public abstract String play();
+
+    public static String whatAmI(){
+        return "I'm an instrument";
+    }
 }
