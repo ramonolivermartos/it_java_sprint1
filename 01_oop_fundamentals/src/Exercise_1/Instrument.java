@@ -1,3 +1,5 @@
+package Exercise_1;
+
 public abstract class Instrument {
 
     private String name;

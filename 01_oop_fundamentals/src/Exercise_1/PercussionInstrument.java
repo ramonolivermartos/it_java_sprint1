@@ -1,3 +1,5 @@
+package Exercise_1;
+
 public class PercussionInstrument extends Instrument{
 
     PercussionInstrument(String name, double price){

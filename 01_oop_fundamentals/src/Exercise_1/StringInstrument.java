@@ -1,3 +1,5 @@
+package Exercise_1;
+
 public class StringInstrument extends Instrument{
 
     StringInstrument(String name, double price){

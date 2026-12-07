@@ -1,3 +1,5 @@
+package Exercise_1;
+
 public class WindInstrument extends Instrument{
 
     WindInstrument(String name, double price){
