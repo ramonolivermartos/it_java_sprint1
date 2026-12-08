@@ -4,8 +4,8 @@ public abstract class Article {
 
     private String headline;
     private String text;
-    private double score;
-    private double price;
+    protected double score;
+    protected double price;
 
     public Article(String headline) {
 
@@ -28,5 +28,4 @@ public abstract class Article {
 
     public abstract double calculateScore();
     public abstract double calculatePrice();
-
 }
