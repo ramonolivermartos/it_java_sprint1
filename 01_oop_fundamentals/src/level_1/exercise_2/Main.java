@@ -1,4 +1,4 @@
-package Exercise_2;
+package level_1.exercise_2;
 
 public class Main {
 
