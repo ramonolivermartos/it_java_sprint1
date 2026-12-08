@@ -16,6 +16,16 @@ public class FootballArticle extends Article {
 
     }
 
+    private boolean isTopTeam(){
+
+        return club.equalsIgnoreCase("Barça") || club.equalsIgnoreCase("Madrid");
+    }
+
+    private boolean isTopPlayer(){
+
+        return player.equalsIgnoreCase("Ferran Torres") || player.equalsIgnoreCase("Benzema");
+    }
+
     @Override
     public double calculatePrice() {
 
@@ -27,12 +37,12 @@ public class FootballArticle extends Article {
 
         }
 
-        if(club.equalsIgnoreCase("Barça") || club.equalsIgnoreCase("Madrid")){
+        if(isTopTeam()){
 
             finalPrice += 100;
         }
 
-        if(player.equalsIgnoreCase("Ferran Torres") || player.equalsIgnoreCase("Benzema")){
+        if(isTopPlayer()){
 
             finalPrice += 50;
         }
@@ -54,12 +64,12 @@ public class FootballArticle extends Article {
             finalPrice += 2;
         }
 
-        if(club.equalsIgnoreCase("Barça") || club.equalsIgnoreCase("Madrid")){
+        if(isTopTeam()){
 
             finalPrice += 1;
         }
 
-        if(player.equalsIgnoreCase("Ferran Torres") || player.equalsIgnoreCase("Benzema")){
+        if(isTopPlayer()){
 
             finalPrice += 1;
         }

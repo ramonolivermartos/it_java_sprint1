@@ -13,6 +13,11 @@ public class BasketArticle extends Article {
         this.club = club;
     }
 
+    private boolean isTopTeam(){
+
+        return club.equalsIgnoreCase("Madrid") || club.equalsIgnoreCase("Barça");
+    }
+
     @Override
     public double calculatePrice() {
 
@@ -23,7 +28,7 @@ public class BasketArticle extends Article {
             finalPrice += 75;
         }
 
-        if(club.equalsIgnoreCase("Madrid") || club.equalsIgnoreCase("Barça")){
+        if(isTopTeam()){
 
             finalPrice += 75;
         }
@@ -44,11 +49,13 @@ public class BasketArticle extends Article {
             finalScore += 2;
         }
 
-        if(club.equalsIgnoreCase("Madrid") || club.equalsIgnoreCase("Barça")){
+        if(isTopTeam()){
 
             finalScore += 1;
         }
 
         return finalScore;
     }
+
+
 }

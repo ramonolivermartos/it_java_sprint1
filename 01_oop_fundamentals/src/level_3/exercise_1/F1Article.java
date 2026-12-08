@@ -11,12 +11,17 @@ public class F1Article extends Article {
         this.score = 4;
     }
 
+    private boolean isTopTeam(){
+
+        return racingTeam.equalsIgnoreCase("Ferrari") || racingTeam.equalsIgnoreCase("Mercedes");
+    }
+
     @Override
     public double calculateScore() {
 
         double finalScore = this.score;
 
-        if(racingTeam.equalsIgnoreCase("Ferrari") || racingTeam.equalsIgnoreCase("Mercedes")){
+        if(isTopTeam()){
 
             finalScore += 2;
         }
@@ -29,7 +34,7 @@ public class F1Article extends Article {
 
         double finalPrice = this.price;
 
-        if(racingTeam.equalsIgnoreCase("Ferrari") || racingTeam.equalsIgnoreCase("Mercedes")){
+        if(isTopTeam()){
 
             finalPrice += 50;
         }
