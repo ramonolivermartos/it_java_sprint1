@@ -1,4 +1,4 @@
-package Exercise_1;
+package Level_1.Exercise_1;
 
 public class Main {
 
