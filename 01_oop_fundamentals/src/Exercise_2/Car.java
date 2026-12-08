@@ -4,6 +4,10 @@ public class Car {
 
     private static final String BRAND = "Mercedes";
     private String model;
-    private final int POWER = 400;
+    private final int power;
 
+    public Car(String model, int power){
+        this.model = model;
+        this.power = power;
+    }
 }
