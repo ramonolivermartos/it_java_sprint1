@@ -13,8 +13,8 @@ public abstract class Article {
             throw new IllegalArgumentException("The headline cannot have more than 50 characters");
         }
         this.headline = headline;
-        this.score = 300;
-        this.price = 5;
+        this.score = 0;
+        this.price = 0;
         this.text = "";
     }
 
