@@ -10,4 +10,14 @@ public class Car {
         this.model = model;
         this.power = power;
     }
+
+    public static String brake(){
+
+        return "El vehicle està frenant";
+    }
+
+    public String accelerate(){
+
+        return "El vehicle està accelerant";
+    }
 }
