@@ -1,4 +1,4 @@
-package Level_2.Exercise_1;
+package Level_2.exercise_1;
 
 public class Phone {
 

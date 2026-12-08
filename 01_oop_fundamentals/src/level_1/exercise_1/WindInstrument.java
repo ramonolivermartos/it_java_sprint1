@@ -1,4 +1,4 @@
-package Level_1.Exercise_1;
+package level_1.exercise_1;
 
 public class WindInstrument extends Instrument{
 
