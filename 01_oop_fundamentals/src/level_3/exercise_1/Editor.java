@@ -16,6 +16,10 @@ public class Editor {
         this.articles = new ArrayList<>();
     }
 
+    public String getDni() {
+        return dni;
+    }
+
     public void addArticle(Article article) throws Exception {
 
         this.articles.add(article);
