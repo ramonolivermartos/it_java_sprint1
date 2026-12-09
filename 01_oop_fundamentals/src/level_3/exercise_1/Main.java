@@ -1,8 +1,6 @@
 package level_3.exercise_1;
 
-import javax.swing.plaf.synth.SynthOptionPaneUI;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Optional;
 import java.util.Scanner;
 
@@ -38,7 +36,9 @@ public class Main {
                 "3 - Add article to editor\n" +
                 "4 - Remove article\n" +
                 "5 - Show all articles\n" +
-                "6 - Total Score of Article");
+                "6 - Total Score of Article\n" +
+                "7 - Total Price of Article\n" +
+                "0 - Exit");
 
         int option = input.nextInt();
         input.nextLine();
@@ -57,11 +57,14 @@ public class Main {
                 return showAllArticlesFromEditor(editors);
             case 6:
                 return showArticleScore(editors);
+            case 7:
+                return calcArticlePrice(editors);
+            case 0:
+                return "Exiting";
+            default:
+                return "Bad option";
 
         }
-
-        return "Something went wrong";
-
     }
 
     public static String addEditor(ArrayList<Editor> editors){
@@ -88,7 +91,6 @@ public class Main {
 
    public static String removeEditor(ArrayList<Editor> editors){
 
-       System.out.println(editors);
        System.out.println("Enter the dni of the editor");
        String dni = input.nextLine();
 
@@ -215,10 +217,28 @@ public class Main {
        return "The total score is: " + currentarticle.calculateScore();
 
     }
-/*
-    public static String calcArticlePrice(Article article){
-        TODO
-    }*/
+
+    public static String calcArticlePrice(ArrayList<Editor> editors){
+
+        Optional<Editor> editor = findEditor(readDni(), editors);
+
+        if(editor.isEmpty()){
+            return "there's no editor with that dni";
+        }
+
+        Editor currentEditor = editor.get();
+
+        Optional<Article> article = findArticle(currentEditor, readHeadLine());
+
+        if(article.isEmpty()){
+            return "there's no article with that headline";
+        }
+
+        Article currentarticle = article.get();
+
+        return "The total price is: " + currentarticle.calculatePrice();
+    }
+
 
 
     public static Optional<Editor> findEditor(String dni, ArrayList<Editor> editors){
@@ -315,7 +335,4 @@ public class Main {
 
         return "Motobike article added successfully";
     }
-
-
-
 }
