@@ -16,9 +16,14 @@ public class Main {
 
         ArrayList<Editor> editors = new ArrayList<>();
 
-/*        Editor editor = new Editor("123d", "editor");
-        editors.add(editor);*/
-            /*DEBUG*/
+/*       Editor editor = new Editor("123d", "editor");
+       editors.add(editor);
+       F1Article article1 = new F1Article("Benzema marca", "Mercedes");
+       F1Article article2 = new F1Article("Benzema marca", "Mercedes");
+       editor.addArticle(article1);
+       editor.addArticle(article2);*/
+
+        /*DEBUG*/
 
 
         menu(editors);
@@ -31,7 +36,8 @@ public class Main {
                 "1 - Register new editor\n" +
                 "2 - Remove editor\n" +
                 "3 - Add article to editor\n " +
-                "4 - Remove article");
+                "4 - Remove article\n " +
+                "5 - Show all articles");
 
         int option = input.nextInt();
         input.nextLine();
@@ -49,6 +55,9 @@ public class Main {
                 break;
             case 4:
                 System.out.println(removeArticle(editors));
+                break;
+            case 5:
+                System.out.println(showAllArticlesFromEditor(editors));
 
         }
 
@@ -179,30 +188,35 @@ public class Main {
 
         return "Article removed successfully";
 
-
-
-
-      /*
-
-
-        3 findEditor();
-        4 findArticle();
-
-        5 editor.removeArticle()*/
-
-    }
-/*
-    public static String showAllArticlesFromEditor(Editor editor){
-        TODO
     }
 
-    public static String calcArticleScore(Article article){
+    public static String showAllArticlesFromEditor(ArrayList<Editor> editors){
+        System.out.println("Enter the dni of the editor");
+        String dni = input.nextLine();
+
+        Optional<Editor> editor = findEditor(dni, editors);
+
+        if(editor.isEmpty()){
+            return "there's no editor with that dni";
+        }
+
+        Editor currentEditor = editor.get();
+
+        for(Article article :  currentEditor.getArticles()){
+            System.out.println(article);
+        }
+
+        return "Those were the editor's articles";
+    }
+
+/*    public static String calcArticleScore(Article article){
         TODO
     }
 
     public static String calcArticlePrice(Article article){
         TODO
     }*/
+
 
     public static Optional<Editor> findEditor(String dni, ArrayList<Editor> editors){
 
@@ -217,23 +231,18 @@ public class Main {
     }
 
 
-        public static Optional<Article> findArticle(Editor editor, String headline){
+    public static Optional<Article> findArticle(Editor editor, String headline){
 
-            for(Article article : editor.getArticles()){
-                if(article.getHeadline().equalsIgnoreCase(headline)){
-                    return Optional.of(article);
-                }
-
+        for(Article article : editor.getArticles()){
+            if(article.getHeadline().equalsIgnoreCase(headline)){
+                return Optional.of(article);
             }
+
+        }
 
             return Optional.empty();
 
         }
-
-
-
-
-
 
     public static String readHeadLine(){
         System.out.println("Headline:");
