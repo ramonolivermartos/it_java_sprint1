@@ -42,4 +42,10 @@ public class MotoBikeArticle extends Article {
 
         return team.equalsIgnoreCase("Honda") || team.equalsIgnoreCase("Yamaha");
     }
+
+    @Override
+    public String toString() {
+        return super.toString() +
+                "\nTeam: " + team;
+    }
 }

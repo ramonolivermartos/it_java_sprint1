@@ -103,7 +103,7 @@ public class Main {
             System.out.println("Headline:");
             String headline = input.nextLine();
 
-            System.out.println("Select an option ->\n1 - Football\n2 - Basketball\n3 - F1\n4 - Tenis\nMotobike");
+            System.out.println("Select an option ->\n1 - Football\n2 - Basketball\n3 - F1\n4 - Tenis\n5 - Motobike");
 
             int option = input.nextInt();
             input.nextLine();
@@ -114,11 +114,19 @@ public class Main {
                     break;
                 case 2:
                     System.out.println(createBasketArticle(currentEditor, headline));
+                    break;
                 case 3:
                     System.out.println(createF1rticle(currentEditor, headline));
+                    break;
                 case 4:
+                    System.out.println(createTenisArticle(currentEditor, headline));
+                    break;
+                case 5:
+                    System.out.println(createMotoBikeArticle(currentEditor, headline));
                 case 0:
+                    return "Exiting";
                 default:
+                    return "Invalid option";
 
             }
 
@@ -211,6 +219,16 @@ public class Main {
         editor.addArticle(newTenisArticle);
 
         return "Tenis article added successfully";
+    }
+
+    public static String createMotobikeArticle(Editor editor, String headline){
+        System.out.println("Team");
+        String team =input.nextLine();
+
+        MotoBikeArticle newMotobikeArticle = new MotoBikeArticle(headline, team);
+        editor.addArticle(newMotobikeArticle);
+
+        return "Motobike article added successfully";
     }
 
 
