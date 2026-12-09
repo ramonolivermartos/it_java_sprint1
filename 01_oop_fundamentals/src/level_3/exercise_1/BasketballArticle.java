@@ -1,11 +1,11 @@
 package level_3.exercise_1;
 
-public class BasketArticle extends Article {
+public class BasketballArticle extends Article {
 
     private String league;
     private String club;
 
-    public BasketArticle(String header, String league, String club){
+    public BasketballArticle(String header, String league, String club){
         super(header);
         this.price = 250;
         this.score = 4;

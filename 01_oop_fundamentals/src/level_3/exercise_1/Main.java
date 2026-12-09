@@ -14,56 +14,43 @@ public class Main {
 
         ArrayList<Editor> editors = new ArrayList<>();
 
-     Editor editor = new Editor("123d", "editor");
-       editors.add(editor);
-       F1Article article1 = new F1Article("Benzema marca", "Mercedes");
-       F1Article article2 = new F1Article("Benzema marca", "Mercedes");
-       editor.addArticle(article1);
-       editor.addArticle(article2);
-
-        /*DEBUG*/
-
-
-        System.out.println(menu(editors));
+        menu(editors);
 
     }
 
-    public static String menu(ArrayList<Editor> editors){
+    public static void menu(ArrayList<Editor> editors){
 
-        System.out.println("Select an option ->\n" +
-                "1 - Register new editor\n" +
-                "2 - Remove editor\n" +
-                "3 - Add article to editor\n" +
-                "4 - Remove article\n" +
-                "5 - Show all articles\n" +
-                "6 - Total Score of Article\n" +
-                "7 - Total Price of Article\n" +
-                "0 - Exit");
+        int option = 1;
 
-        int option = input.nextInt();
-        input.nextLine();
+        while(option != 0){
 
-        switch(option){
+            System.out.println("Select an option ->\n" +
+                    "1 - Register new editor\n" +
+                    "2 - Remove editor\n" +
+                    "3 - Add article to editor\n" +
+                    "4 - Remove article\n" +
+                    "5 - Show all articles\n" +
+                    "6 - Total Score of Article\n" +
+                    "7 - Total Price of Article\n" +
+                    "0 - Exit");
 
-            case 1:
-                return addEditor(editors);
-            case 2:
-                return removeEditor(editors);
-            case 3:
-                return addArticleToEditor(editors);
-            case 4:
-                return removeArticle(editors);
-            case 5:
-                return showAllArticlesFromEditor(editors);
-            case 6:
-                return showArticleScore(editors);
-            case 7:
-                return calcArticlePrice(editors);
-            case 0:
-                return "Exiting";
-            default:
-                return "Bad option";
+            option = readOption();
 
+            String result = switch(option){
+
+                case 1 -> addEditor(editors);
+                case 2 -> removeEditor(editors);
+                case 3 -> addArticleToEditor(editors);
+                case 4 -> removeArticle(editors);
+                case 5 -> showAllArticlesFromEditor(editors);
+                case 6 -> showArticleScore(editors);
+                case 7 -> calcArticlePrice(editors);
+                case 0 -> "Exiting";
+                default -> "Bad option";
+
+            };
+
+            System.out.println(result);
         }
     }
 
@@ -72,10 +59,14 @@ public class Main {
         System.out.println("Enter the dni of the editor");
         String dni = input.nextLine();
 
+        if(dni.isBlank()){
+            return "Invalid dni";
+        }
+
         Optional<Editor> editor = findEditor(dni, editors);
 
         if (editor.isPresent()) {
-            return "There is already an editor with that DNI";
+            return "There is already an editor with that dni";
         }else{
 
             System.out.println("Enter the name of the editor");
@@ -91,10 +82,7 @@ public class Main {
 
    public static String removeEditor(ArrayList<Editor> editors){
 
-       System.out.println("Enter the dni of the editor");
-       String dni = input.nextLine();
-
-       Optional<Editor> editor = findEditor(dni, editors);
+       Optional<Editor> editor = findEditor(readDni(), editors);
 
        if (editor.isPresent()) {
            editors.remove(editor.get());
@@ -109,48 +97,31 @@ public class Main {
 
         Optional<Editor> editor = findEditor(readDni(), editors);
 
-        if (editor.isPresent()) {
+        if (editor.isEmpty()) {
+            return "There's no editor with that dni in the database";
+        }
 
-            int option = 1;
+        Editor currentEditor = editor.get();
 
-            while(option != 0){
+        System.out.println("Select an option ->\n" +
+                "1 - Football\n" +
+                "2 - Basketball\n" +
+                "3 - F1\n" +
+                "4 - Tennis\n" +
+                "5 - MotorBike\n" +
+                "0 - Cancel");
 
-                Editor currentEditor = editor.get();
+        int option = readOption();
 
-                System.out.println("Select an option ->\n" +
-                        "1 - Football\n" +
-                        "2 - Basketball\n" +
-                        "3 - F1\n" +
-                        "4 - Tenis\n" +
-                        "5 - Motobike\n" +
-                        "0 - Exit");
-
-                option = input.nextInt();
-                input.nextLine();
-
-                switch(option){
-                    case 1:
-                        return createFootballArticle(currentEditor, readHeadLine());
-                    case 2:
-                        return createBasketArticle(currentEditor, readHeadLine());
-                    case 3:
-                        return createF1rticle(currentEditor, readHeadLine());
-                    case 4:
-                        return createTenisArticle(currentEditor, readHeadLine());
-                    case 5:
-                        return createMotobikeArticle(currentEditor, readHeadLine());
-                    case 0:
-                        return "Exiting";
-                    default:
-                        return "Invalid option";
-                }
-
-            }
-            }else{
-                return "There's no editor with that dni in the database";
-            }
-
-        return "Article added successfully";
+        return switch(option){
+            case 1 -> createFootballArticle(currentEditor, readHeadLine());
+            case 2 -> createBasketballArticle(currentEditor, readHeadLine());
+            case 3 -> createF1Article(currentEditor, readHeadLine());
+            case 4 -> createTennisArticle(currentEditor, readHeadLine());
+            case 5 -> createMotorBikeArticle(currentEditor, readHeadLine());
+            case 0 -> "Cancelled";
+            default -> "Invalid option";
+        };
     }
 
 
@@ -171,9 +142,9 @@ public class Main {
             return "there's no article with that headline";
         }
 
-        Article currentarticle = article.get();
+        Article currentArticle = article.get();
 
-        currentEditor.removeArticle(currentarticle);
+        currentEditor.removeArticle(currentArticle);
 
         return "Article removed successfully";
 
@@ -212,9 +183,9 @@ public class Main {
            return "there's no article with that headline";
        }
 
-       Article currentarticle = article.get();
+       Article currentArticle = article.get();
 
-       return "The total score is: " + currentarticle.calculateScore();
+       return "The total score is: " + currentArticle.calculateScore();
 
     }
 
@@ -234,9 +205,9 @@ public class Main {
             return "there's no article with that headline";
         }
 
-        Article currentarticle = article.get();
+        Article currentArticle = article.get();
 
-        return "The total price is: " + currentarticle.calculatePrice();
+        return "The total price is: " + currentArticle.calculatePrice();
     }
 
 
@@ -276,6 +247,16 @@ public class Main {
         return input.nextLine();
     }
 
+    private static int readOption() {
+        while (!input.hasNextInt()) {
+            System.out.println("Enter a number");
+            input.nextLine();
+        }
+        int option = input.nextInt();
+        input.nextLine();
+        return option;
+    }
+
 
     public static String createFootballArticle(Editor editor, String headline){
         System.out.println("League:");
@@ -292,19 +273,19 @@ public class Main {
         return "Football article added successfully";
     }
 
-    public static String createBasketArticle(Editor editor, String headline){
+    public static String createBasketballArticle(Editor editor, String headline){
         System.out.println("League:");
         String league = input.nextLine();
         System.out.println("Club");
         String club = input.nextLine();
 
-        BasketArticle newBasketArticle = new BasketArticle(headline, league, club);
-        editor.addArticle(newBasketArticle);
+        BasketballArticle newBasketballArticle = new BasketballArticle(headline, league, club);
+        editor.addArticle(newBasketballArticle);
 
-        return "Basket article added successfully";
+        return "Basketball article added successfully";
     }
 
-    public static String createF1rticle(Editor editor, String headline){
+    public static String createF1Article(Editor editor, String headline){
         System.out.println("Racing team:");
         String racingTeam = input.nextLine();
 
@@ -314,25 +295,25 @@ public class Main {
         return "F1 article added successfully";
     }
 
-    public static String createTenisArticle(Editor editor, String headline){
+    public static String createTennisArticle(Editor editor, String headline){
         System.out.println("League:");
         String league = input.nextLine();
         System.out.println("Player");
         String player =input.nextLine();
 
-        TenisArticle newTenisArticle = new TenisArticle(headline, league, player);
-        editor.addArticle(newTenisArticle);
+        TennisArticle newTennisArticle = new TennisArticle(headline, league, player);
+        editor.addArticle(newTennisArticle);
 
-        return "Tenis article added successfully";
+        return "Tennis article added successfully";
     }
 
-    public static String createMotobikeArticle(Editor editor, String headline){
+    public static String createMotorBikeArticle(Editor editor, String headline){
         System.out.println("Team");
         String team =input.nextLine();
 
-        MotoBikeArticle newMotobikeArticle = new MotoBikeArticle(headline, team);
-        editor.addArticle(newMotobikeArticle);
+        MotorBikeArticle newMotorBikeArticle = new MotorBikeArticle(headline, team);
+        editor.addArticle(newMotorBikeArticle);
 
-        return "Motobike article added successfully";
+        return "MotorBike article added successfully";
     }
 }

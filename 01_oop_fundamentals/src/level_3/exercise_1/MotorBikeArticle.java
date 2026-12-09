@@ -1,10 +1,10 @@
 package level_3.exercise_1;
 
-public class MotoBikeArticle extends Article {
+public class MotorBikeArticle extends Article {
 
     private String team;
 
-    public MotoBikeArticle(String headline, String team) {
+    public MotorBikeArticle(String headline, String team) {
         super(headline);
         this.price = 100;
         this.score = 3;
