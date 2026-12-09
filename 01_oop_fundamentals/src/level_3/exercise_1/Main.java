@@ -1,8 +1,10 @@
 package level_3.exercise_1;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Optional;
 import java.util.Scanner;
+
 
 
 public class Main {
@@ -54,12 +56,15 @@ public class Main {
             Editor newEditor = new Editor(dni, name);
             editors.add(newEditor);
 
+            /*DEBUG*/
+            /*System.out.println(editors);*/
+
             return "The editor has been registered successfully";
         }
 
     }
 
-    public static String removeEditor(){
+/*    public static String removeEditor(){
 
     }
 
@@ -81,7 +86,7 @@ public class Main {
 
     public static String calcArticlePrice(Article article){
 
-    }
+    }*/
 
     public static Optional<Editor> findEditor(String dni, ArrayList<Editor> editors){
 
@@ -95,9 +100,9 @@ public class Main {
 
     }
 
-    public static Article findArticle(String dni, String headline){
+/*    public static Article findArticle(String dni, String headline){
 
-    }
+    }*/
 
 
 }

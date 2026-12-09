@@ -25,4 +25,9 @@ public class Editor {
         this.articles.add(article);
 
     }
+
+    @Override
+    public String toString(){
+        return "Editor(dni= " + this.dni + ", name= " + name + ")";
+    }
 }
