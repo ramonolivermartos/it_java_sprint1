@@ -16,12 +16,12 @@ public class Main {
 
         ArrayList<Editor> editors = new ArrayList<>();
 
-/*       Editor editor = new Editor("123d", "editor");
+     Editor editor = new Editor("123d", "editor");
        editors.add(editor);
        F1Article article1 = new F1Article("Benzema marca", "Mercedes");
        F1Article article2 = new F1Article("Benzema marca", "Mercedes");
        editor.addArticle(article1);
-       editor.addArticle(article2);*/
+       editor.addArticle(article2);
 
         /*DEBUG*/
 
@@ -30,13 +30,13 @@ public class Main {
 
     }
 
-    public static void menu(ArrayList<Editor> editors){
+    public static String menu(ArrayList<Editor> editors){
 
         System.out.println("Select an option ->\n" +
                 "1 - Register new editor\n" +
                 "2 - Remove editor\n" +
-                "3 - Add article to editor\n " +
-                "4 - Remove article\n " +
+                "3 - Add article to editor\n" +
+                "4 - Remove article\n" +
                 "5 - Show all articles");
 
         int option = input.nextInt();
@@ -45,21 +45,19 @@ public class Main {
         switch(option){
 
             case 1:
-                System.out.println(addEditor(editors));
-                break;
+                return addEditor(editors);
             case 2:
-                System.out.println(removeEditor(editors));
-                break;
+                return removeEditor(editors);
             case 3:
-                System.out.println(addArticleToEditor(editors));
-                break;
+                return addArticleToEditor(editors);
             case 4:
-                System.out.println(removeArticle(editors));
-                break;
+                return removeArticle(editors);
             case 5:
-                System.out.println(showAllArticlesFromEditor(editors));
+                return showAllArticlesFromEditor(editors);
 
         }
+
+        return "Something went wrong";
 
     }
 
@@ -122,7 +120,7 @@ public class Main {
                         "2 - Basketball\n" +
                         "3 - F1\n" +
                         "4 - Tenis\n" +
-                        "5 - Motobike\n " +
+                        "5 - Motobike\n" +
                         "0 - Exit");
 
                 option = input.nextInt();
@@ -130,24 +128,19 @@ public class Main {
 
                 switch(option){
                     case 1:
-                        System.out.println(createFootballArticle(currentEditor, readHeadLine()));
-                        break;
+                        return createFootballArticle(currentEditor, readHeadLine());
                     case 2:
-                        System.out.println(createBasketArticle(currentEditor, readHeadLine()));
-                        break;
+                        return createBasketArticle(currentEditor, readHeadLine());
                     case 3:
-                        System.out.println(createF1rticle(currentEditor, readHeadLine()));
-                        break;
+                        return createF1rticle(currentEditor, readHeadLine());
                     case 4:
-                        System.out.println(createTenisArticle(currentEditor, readHeadLine()));
-                        break;
+                        return createTenisArticle(currentEditor, readHeadLine());
                     case 5:
-                        System.out.println(createMotobikeArticle(currentEditor, readHeadLine()));
-                        break;
+                        return createMotobikeArticle(currentEditor, readHeadLine());
                     case 0:
                         return "Exiting";
                     default:
-                        System.out.println("Invalid option");
+                        return "Invalid option";
                 }
 
             }
