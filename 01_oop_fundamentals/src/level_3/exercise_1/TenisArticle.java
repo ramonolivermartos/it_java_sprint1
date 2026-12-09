@@ -11,6 +11,8 @@ public class TenisArticle extends Article {
         this.score = 4;
         this.league = league;
         this.player = player;
+        this.text = "";
+
     }
 
     private boolean isTopPlayer(){

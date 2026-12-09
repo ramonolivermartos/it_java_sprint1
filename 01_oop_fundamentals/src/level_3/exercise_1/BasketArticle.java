@@ -11,6 +11,8 @@ public class BasketArticle extends Article {
         this.score = 4;
         this.league = league;
         this.club = club;
+        this.text = "";
+
     }
 
     private boolean isTopTeam(){

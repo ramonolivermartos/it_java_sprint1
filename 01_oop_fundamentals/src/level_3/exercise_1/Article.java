@@ -3,7 +3,7 @@ package level_3.exercise_1;
 public abstract class Article {
 
     private String headline;
-    private String text;
+    protected String text;
     protected double score;
     protected double price;
 
@@ -28,4 +28,12 @@ public abstract class Article {
 
     public abstract double calculateScore();
     public abstract double calculatePrice();
+
+    @Override
+    public String toString() {
+        return "Headline: " + headline +
+                "\nText: " + text +
+                "\nPrice: " + calculatePrice() +
+                "\nScore: " + calculateScore();
+    }
 }

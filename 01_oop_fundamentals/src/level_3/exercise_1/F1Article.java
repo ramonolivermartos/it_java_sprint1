@@ -9,6 +9,8 @@ public class F1Article extends Article {
         this.racingTeam = racingTeam;
         this.price = 100;
         this.score = 4;
+        this.text = "";
+
     }
 
     private boolean isTopTeam(){

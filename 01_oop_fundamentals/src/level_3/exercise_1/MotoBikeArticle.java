@@ -9,6 +9,8 @@ public class MotoBikeArticle extends Article {
         this.price = 100;
         this.score = 3;
         this.team = team;
+        this.text = "";
+
 
     }
 

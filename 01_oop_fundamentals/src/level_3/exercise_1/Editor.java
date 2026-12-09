@@ -20,10 +20,15 @@ public class Editor {
         return dni;
     }
 
-    public void addArticle(Article article) throws Exception {
+    public void addArticle(Article article){
 
         this.articles.add(article);
 
+    }
+
+    public ArrayList<Article> getArticles(){
+
+        return this.articles;
     }
 
     @Override
