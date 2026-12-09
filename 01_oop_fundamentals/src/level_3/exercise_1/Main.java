@@ -112,7 +112,9 @@ public class Main {
             switch(option){
                 case 1:
                     System.out.println(createFootballArticle(currentEditor, headline));
-                    case 2:
+                    break;
+                case 2:
+                    System.out.println(createBasketArticle(currentEditor, headline));
                 case 3:
                 case 4:
                 case 0:
@@ -173,6 +175,18 @@ public class Main {
 
         FootballArticle newFootballArticle = new FootballArticle(headline, league, club, player);
         editor.addArticle(newFootballArticle);
+
+        return "Football article added successfully";
+    }
+
+    public static String createBasketArticle(Editor editor, String headline){
+        System.out.println("League:");
+        String league = input.nextLine();
+        System.out.println("Club");
+        String club = input.nextLine();
+
+        BasketArticle newBasketArticle = new BasketArticle(headline, league, club);
+        editor.addArticle(newBasketArticle);
 
         return "Football article added successfully";
     }

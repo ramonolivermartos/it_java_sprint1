@@ -59,5 +59,13 @@ public class BasketArticle extends Article {
         return finalScore;
     }
 
+    @Override
+    public String toString() {
+        return super.toString() +
+                "\nLeague: " + league +
+                "\nClub: " + club;
+
+    }
+
 
 }
