@@ -79,15 +79,13 @@ public class Main {
        Optional<Editor> editor = findEditor(dni, editors);
 
        if (editor.isPresent()) {
-           editors.remove(editor);
+           editors.remove(editor.get());
            return "The editor has been deleted successfully";
        }else{
            return "There's no editor with that dni in the database";
        }
 
     }
-
-
 
     public static String addArticleToEditor(ArrayList<Editor> editors){
 
@@ -98,41 +96,43 @@ public class Main {
 
         if (editor.isPresent()) {
 
-            Editor currentEditor = editor.get();
+            int option = 1;
 
-            System.out.println("Headline:");
-            String headline = input.nextLine();
+            while(option != 0){
 
-            System.out.println("Select an option ->\n1 - Football\n2 - Basketball\n3 - F1\n4 - Tenis\n5 - Motobike");
+                Editor currentEditor = editor.get();
 
-            int option = input.nextInt();
-            input.nextLine();
+                System.out.println("Select an option ->\n1 - Football\n2 - Basketball\n3 - F1\n4 - Tenis\n5 - Motobike\n 0 - Exit");
 
-            switch(option){
-                case 1:
-                    System.out.println(createFootballArticle(currentEditor, headline));
-                    break;
-                case 2:
-                    System.out.println(createBasketArticle(currentEditor, headline));
-                    break;
-                case 3:
-                    System.out.println(createF1rticle(currentEditor, headline));
-                    break;
-                case 4:
-                    System.out.println(createTenisArticle(currentEditor, headline));
-                    break;
-                case 5:
-                    System.out.println(createMotoBikeArticle(currentEditor, headline));
-                case 0:
-                    return "Exiting";
-                default:
-                    return "Invalid option";
+                option = input.nextInt();
+                input.nextLine();
+
+                switch(option){
+                    case 1:
+                        System.out.println(createFootballArticle(currentEditor, readHeadLine()));
+                        break;
+                    case 2:
+                        System.out.println(createBasketArticle(currentEditor, readHeadLine()));
+                        break;
+                    case 3:
+                        System.out.println(createF1rticle(currentEditor, readHeadLine()));
+                        break;
+                    case 4:
+                        System.out.println(createTenisArticle(currentEditor, readHeadLine()));
+                        break;
+                    case 5:
+                        System.out.println(createMotobikeArticle(currentEditor, readHeadLine()));
+                        break;
+                    case 0:
+                        return "Exiting";
+                    default:
+                        System.out.println("Invalid option");
+                }
 
             }
-
-        }else{
-            return "There's no editor with that dni in the database";
-        }
+            }else{
+                return "There's no editor with that dni in the database";
+            }
 
         return "Article added successfully";
     }
@@ -171,6 +171,13 @@ public class Main {
         public static Article findArticle(String dni, String headline){
             TODO
     }*/
+
+    public static String readHeadLine(){
+        System.out.println("Headline:");
+        String headline = input.nextLine();
+
+        return headline;
+    }
 
 
     public static String createFootballArticle(Editor editor, String headline){
@@ -230,6 +237,5 @@ public class Main {
 
         return "Motobike article added successfully";
     }
-
 
 }
