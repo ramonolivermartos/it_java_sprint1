@@ -102,10 +102,7 @@ public class Main {
 
     public static String addArticleToEditor(ArrayList<Editor> editors){
 
-        System.out.println("Enter the dni of the editor");
-        String dni = input.nextLine();
-
-        Optional<Editor> editor = findEditor(dni, editors);
+        Optional<Editor> editor = findEditor(readDni(), editors);
 
         if (editor.isPresent()) {
 
@@ -155,13 +152,7 @@ public class Main {
 
     public static String removeArticle(ArrayList<Editor> editors){
 
-        System.out.println("Enter the dni of the editor");
-        String dni = input.nextLine();
-
-        System.out.println("Enter the headline of the article");
-        String headline = input.nextLine();
-
-        Optional<Editor> editor = findEditor(dni, editors);
+        Optional<Editor> editor = findEditor(readDni(), editors);
 
         if(editor.isEmpty()){
             return "there's no editor with that dni";
@@ -169,7 +160,7 @@ public class Main {
 
         Editor currentEditor = editor.get();
 
-        Optional<Article> article = findArticle(currentEditor, headline);
+        Optional<Article> article = findArticle(currentEditor, readHeadLine());
 
         if(article.isEmpty()){
             return "there's no article with that headline";
@@ -184,10 +175,8 @@ public class Main {
     }
 
     public static String showAllArticlesFromEditor(ArrayList<Editor> editors){
-        System.out.println("Enter the dni of the editor");
-        String dni = input.nextLine();
 
-        Optional<Editor> editor = findEditor(dni, editors);
+        Optional<Editor> editor = findEditor(readDni(), editors);
 
         if(editor.isEmpty()){
             return "there's no editor with that dni";
@@ -203,7 +192,8 @@ public class Main {
     }
 
 /*    public static String calcArticleScore(Article article){
-        TODO
+
+
     }
 
     public static String calcArticlePrice(Article article){
@@ -223,7 +213,6 @@ public class Main {
 
     }
 
-
     public static Optional<Article> findArticle(Editor editor, String headline){
 
         for(Article article : editor.getArticles()){
@@ -239,9 +228,12 @@ public class Main {
 
     public static String readHeadLine(){
         System.out.println("Headline:");
-        String headline = input.nextLine();
+        return input.nextLine();
+    }
 
-        return headline;
+    private static String readDni() {
+        System.out.println("Enter the dni of the editor");
+        return input.nextLine();
     }
 
 
@@ -303,5 +295,7 @@ public class Main {
 
         return "Motobike article added successfully";
     }
+
+
 
 }
