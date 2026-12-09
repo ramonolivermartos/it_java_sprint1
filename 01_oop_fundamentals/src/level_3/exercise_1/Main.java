@@ -1,5 +1,6 @@
 package level_3.exercise_1;
 
+import javax.swing.plaf.synth.SynthOptionPaneUI;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Optional;
@@ -15,15 +16,19 @@ public class Main {
 
         ArrayList<Editor> editors = new ArrayList<>();
 
+/*        Editor editor = new Editor("123d", "editor");
+        editors.add(editor);
+            DEBUG
+        */
+
+
         menu(editors);
-
-
 
     }
 
     public static void menu(ArrayList<Editor> editors){
 
-        System.out.println("Select an option ->\n1 - Register new editor");
+        System.out.println("Select an option ->\n1 - Register new editor\n2 - Remove editor\n3 - Add article to editor");
 
         int option = input.nextInt();
         input.nextLine();
@@ -32,10 +37,15 @@ public class Main {
 
             case 1:
                 System.out.println(addEditor(editors));
+                break;
+            case 2:
+                System.out.println(removeEditor(editors));
+                break;
+            case 3:
+                System.out.println(addArticleToEditor(editors));
+                break;
 
         }
-
-
 
     }
 
@@ -56,36 +66,83 @@ public class Main {
             Editor newEditor = new Editor(dni, name);
             editors.add(newEditor);
 
-            /*DEBUG*/
-            /*System.out.println(editors);*/
-
             return "The editor has been registered successfully";
         }
 
     }
 
-/*    public static String removeEditor(){
+   public static String removeEditor(ArrayList<Editor> editors){
+
+       System.out.println(editors);
+       System.out.println("Enter the dni of the editor");
+       String dni = input.nextLine();
+
+       Optional<Editor> editor = findEditor(dni, editors);
+
+       if (editor.isPresent()) {
+           editors.remove(editor);
+           return "The editor has been deleted successfully";
+       }else{
+           return "There's no editor with that dni in the database";
+       }
 
     }
 
-    public static String addArticleToEditor(){
 
+
+    public static String addArticleToEditor(ArrayList<Editor> editors){
+
+        System.out.println("Enter the dni of the editor");
+        String dni = input.nextLine();
+
+        Optional<Editor> editor = findEditor(dni, editors);
+
+        if (editor.isPresent()) {
+
+            Editor currentEditor = editor.get();
+
+            System.out.println("Headline:");
+            String headline = input.nextLine();
+
+            System.out.println("Select an option ->\n1 - Football\n2 - Basketball\n3 - F1\n4 - Tenis\nMotobike");
+
+            int option = input.nextInt();
+            input.nextLine();
+
+            switch(option){
+                case 1:
+                    System.out.println(createFootballArticle(currentEditor, headline));
+                    case 2:
+                case 3:
+                case 4:
+                case 0:
+                default:
+
+            }
+
+        }else{
+            return "There's no editor with that dni in the database";
+        }
+
+        return "Article added successfully";
     }
+
+    /*
 
     public static String removeArticle(Editor editor, String headline){
-
+        TODO
     }
 
     public static String showAllArticlesFromEditor(Editor editor){
-
+        TODO
     }
 
     public static String calcArticleScore(Article article){
-
+        TODO
     }
 
     public static String calcArticlePrice(Article article){
-
+        TODO
     }*/
 
     public static Optional<Editor> findEditor(String dni, ArrayList<Editor> editors){
@@ -100,9 +157,25 @@ public class Main {
 
     }
 
-/*    public static Article findArticle(String dni, String headline){
-
+    /*
+        public static Article findArticle(String dni, String headline){
+            TODO
     }*/
+
+
+    public static String createFootballArticle(Editor editor, String headline){
+        System.out.println("League:");
+        String league = input.nextLine();
+        System.out.println("Club");
+        String club = input.nextLine();
+        System.out.println("Player");
+        String player =input.nextLine();
+
+        FootballArticle newFootballArticle = new FootballArticle(headline, league, club, player);
+        editor.addArticle(newFootballArticle);
+
+        return "Football article added successfully";
+    }
 
 
 }

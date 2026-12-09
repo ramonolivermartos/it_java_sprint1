@@ -13,6 +13,7 @@ public class FootballArticle extends Article {
         this.league = league;
         this.club = club;
         this.player = player;
+        this.text = "";
 
     }
 
@@ -76,6 +77,14 @@ public class FootballArticle extends Article {
 
         return finalPrice;
 
+    }
+
+    @Override
+    public String toString() {
+        return super.toString() +
+                "\nLeague: " + league +
+                "\nClub: " + club +
+                "\nPlayer: " + player;
     }
 }
 
