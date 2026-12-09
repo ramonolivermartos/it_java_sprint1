@@ -26,6 +26,11 @@ public class Editor {
 
     }
 
+    public void removeArticle(Article article){
+
+        this.articles.remove(article);
+    }
+
     public ArrayList<Article> getArticles(){
 
         return this.articles;

@@ -27,7 +27,11 @@ public class Main {
 
     public static void menu(ArrayList<Editor> editors){
 
-        System.out.println("Select an option ->\n1 - Register new editor\n2 - Remove editor\n3 - Add article to editor");
+        System.out.println("Select an option ->\n" +
+                "1 - Register new editor\n" +
+                "2 - Remove editor\n" +
+                "3 - Add article to editor\n " +
+                "4 - Remove article");
 
         int option = input.nextInt();
         input.nextLine();
@@ -43,6 +47,8 @@ public class Main {
             case 3:
                 System.out.println(addArticleToEditor(editors));
                 break;
+            case 4:
+                System.out.println(removeArticle(editors));
 
         }
 
@@ -102,7 +108,13 @@ public class Main {
 
                 Editor currentEditor = editor.get();
 
-                System.out.println("Select an option ->\n1 - Football\n2 - Basketball\n3 - F1\n4 - Tenis\n5 - Motobike\n 0 - Exit");
+                System.out.println("Select an option ->\n" +
+                        "1 - Football\n" +
+                        "2 - Basketball\n" +
+                        "3 - F1\n" +
+                        "4 - Tenis\n" +
+                        "5 - Motobike\n " +
+                        "0 - Exit");
 
                 option = input.nextInt();
                 input.nextLine();
@@ -137,12 +149,49 @@ public class Main {
         return "Article added successfully";
     }
 
-    /*
 
-    public static String removeArticle(Editor editor, String headline){
-        TODO
+
+    public static String removeArticle(ArrayList<Editor> editors){
+
+        System.out.println("Enter the dni of the editor");
+        String dni = input.nextLine();
+
+        System.out.println("Enter the headline of the article");
+        String headline = input.nextLine();
+
+        Optional<Editor> editor = findEditor(dni, editors);
+
+        if(editor.isEmpty()){
+            return "there's no editor with that dni";
+        }
+
+        Editor currentEditor = editor.get();
+
+        Optional<Article> article = findArticle(currentEditor, headline);
+
+        if(article.isEmpty()){
+            return "there's no article with that headline";
+        }
+
+        Article currentarticle = article.get();
+
+        currentEditor.removeArticle(currentarticle);
+
+        return "Article removed successfully";
+
+
+
+
+      /*
+
+
+        3 findEditor();
+        4 findArticle();
+
+        5 editor.removeArticle()*/
+
     }
-
+/*
     public static String showAllArticlesFromEditor(Editor editor){
         TODO
     }
@@ -167,10 +216,24 @@ public class Main {
 
     }
 
-    /*
-        public static Article findArticle(String dni, String headline){
-            TODO
-    }*/
+
+        public static Optional<Article> findArticle(Editor editor, String headline){
+
+            for(Article article : editor.getArticles()){
+                if(article.getHeadline().equalsIgnoreCase(headline)){
+                    return Optional.of(article);
+                }
+
+            }
+
+            return Optional.empty();
+
+        }
+
+
+
+
+
 
     public static String readHeadLine(){
         System.out.println("Headline:");
@@ -189,6 +252,7 @@ public class Main {
         String player =input.nextLine();
 
         FootballArticle newFootballArticle = new FootballArticle(headline, league, club, player);
+
         editor.addArticle(newFootballArticle);
 
         return "Football article added successfully";
