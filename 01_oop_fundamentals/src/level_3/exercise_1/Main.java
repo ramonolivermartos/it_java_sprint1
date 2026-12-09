@@ -17,9 +17,8 @@ public class Main {
         ArrayList<Editor> editors = new ArrayList<>();
 
 /*        Editor editor = new Editor("123d", "editor");
-        editors.add(editor);
-            DEBUG
-        */
+        editors.add(editor);*/
+            /*DEBUG*/
 
 
         menu(editors);
@@ -116,6 +115,7 @@ public class Main {
                 case 2:
                     System.out.println(createBasketArticle(currentEditor, headline));
                 case 3:
+                    System.out.println(createF1rticle(currentEditor, headline));
                 case 4:
                 case 0:
                 default:
@@ -188,7 +188,29 @@ public class Main {
         BasketArticle newBasketArticle = new BasketArticle(headline, league, club);
         editor.addArticle(newBasketArticle);
 
-        return "Football article added successfully";
+        return "Basket article added successfully";
+    }
+
+    public static String createF1rticle(Editor editor, String headline){
+        System.out.println("Racing team:");
+        String racingTeam = input.nextLine();
+
+        F1Article newF1Article = new F1Article(headline, racingTeam);
+        editor.addArticle(newF1Article);
+
+        return "F1 article added successfully";
+    }
+
+    public static String createTenisArticle(Editor editor, String headline){
+        System.out.println("League:");
+        String league = input.nextLine();
+        System.out.println("Player");
+        String player =input.nextLine();
+
+        TenisArticle newTenisArticle = new TenisArticle(headline, league, player);
+        editor.addArticle(newTenisArticle);
+
+        return "Tenis article added successfully";
     }
 
 

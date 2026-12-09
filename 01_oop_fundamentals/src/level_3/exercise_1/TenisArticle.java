@@ -44,4 +44,11 @@ public class TenisArticle extends Article {
 
         return finalScore;
     }
+
+    @Override
+    public String toString() {
+        return super.toString() +
+                "\nLeague: " + league +
+                "\nPlayer: " + player;
+    }
 }

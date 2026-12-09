@@ -43,4 +43,10 @@ public class F1Article extends Article {
 
         return finalPrice;
     }
+
+    @Override
+    public String toString() {
+        return super.toString() +
+                "\nRacingTeam: " + racingTeam;
+    }
 }

@@ -33,6 +33,8 @@ public class Editor {
 
     @Override
     public String toString(){
-        return "Editor(dni= " + this.dni + ", name= " + name + ")";
+        return "Editor(dni= "
+                + dni + ", name= "
+                + name + ")";
     }
 }
