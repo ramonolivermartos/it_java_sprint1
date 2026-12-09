@@ -26,7 +26,7 @@ public class Main {
         /*DEBUG*/
 
 
-        menu(editors);
+        System.out.println(menu(editors));
 
     }
 
@@ -37,7 +37,8 @@ public class Main {
                 "2 - Remove editor\n" +
                 "3 - Add article to editor\n" +
                 "4 - Remove article\n" +
-                "5 - Show all articles");
+                "5 - Show all articles\n" +
+                "6 - Total Score of Article");
 
         int option = input.nextInt();
         input.nextLine();
@@ -54,6 +55,8 @@ public class Main {
                 return removeArticle(editors);
             case 5:
                 return showAllArticlesFromEditor(editors);
+            case 6:
+                return showArticleScore(editors);
 
         }
 
@@ -191,11 +194,28 @@ public class Main {
         return "Those were the editor's articles";
     }
 
-/*    public static String calcArticleScore(Article article){
+   public static String showArticleScore(ArrayList<Editor> editors){
 
+       Optional<Editor> editor = findEditor(readDni(), editors);
+
+       if(editor.isEmpty()){
+           return "there's no editor with that dni";
+       }
+
+       Editor currentEditor = editor.get();
+
+       Optional<Article> article = findArticle(currentEditor, readHeadLine());
+
+       if(article.isEmpty()){
+           return "there's no article with that headline";
+       }
+
+       Article currentarticle = article.get();
+
+       return "The total score is: " + currentarticle.calculateScore();
 
     }
-
+/*
     public static String calcArticlePrice(Article article){
         TODO
     }*/
