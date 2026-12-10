@@ -1,6 +1,6 @@
 package level_1;
 
-public class EmpySaleException extends Exception {
+public class EmpySaleException extends RuntimeException {
 
     private String message;
     public EmpySaleException() {

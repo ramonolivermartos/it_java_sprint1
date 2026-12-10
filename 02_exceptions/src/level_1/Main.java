@@ -2,7 +2,7 @@ package level_1;
 
 public class Main {
 
-    public static void main(String[] args) throws EmpySaleException {
+    public static void main(String[] args) {
 
         Product product1 = new Product("Banana", 1);
         Product product2 = new Product("Apple", 1.5);
@@ -16,7 +16,7 @@ public class Main {
 
         Sale sale2 = new Sale();
 
-/*        System.out.println(sale2.calculateTotal());*/
+        System.out.println(sale2.calculateTotal());
 
         selectProduct(sale, 4);
 

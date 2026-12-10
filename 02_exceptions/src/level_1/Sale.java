@@ -12,7 +12,7 @@ public class Sale {
         this.totalPrice = 0;
     }
 
-    public double calculateTotal() throws EmpySaleException{
+    public double calculateTotal(){
 
         if(this.products.isEmpty()){
             throw new EmpySaleException();
