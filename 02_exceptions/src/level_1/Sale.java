@@ -25,4 +25,13 @@ public class Sale {
     public void addProduct(Product product){
         this.products.add(product);
     }
+
+    public Product selectProduct(int index){
+
+        if (index < 0 || index >= this.products.size()){
+            throw new IndexOutOfBoundsException("The index is completely out of range");
+        }
+
+        return products.get(index);
+    }
 }

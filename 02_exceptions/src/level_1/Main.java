@@ -16,7 +16,19 @@ public class Main {
 
         Sale sale2 = new Sale();
 
-        System.out.println(sale2.calculateTotal());
+/*        System.out.println(sale2.calculateTotal());*/
 
+        selectProduct(sale, 4);
+
+    }
+
+    public static void selectProduct(Sale sale, int index){
+
+        try{
+            sale.selectProduct(3);
+
+        }catch(IndexOutOfBoundsException e){
+            System.out.println(e.getMessage());
+        }
     }
 }
