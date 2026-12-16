@@ -10,6 +10,15 @@ public abstract class Instrument {
         this.price = price;
     }
 
+    {
+        System.out.println("Initializing Instrument class");
+    }
+
+    static{
+
+        System.out.println("Initializing Instrument class ");
+    }
+
     public abstract String play();
 
     public static String whatAmI(){

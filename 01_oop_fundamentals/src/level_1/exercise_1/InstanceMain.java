@@ -1,6 +1,6 @@
 package level_1.exercise_1;
 
-public class Main {
+public class InstanceMain {
 
     public static void main(String[] args) {
 
@@ -11,8 +11,6 @@ public class Main {
         System.out.println(guitar.play());
         System.out.println(saxophone.play());
         System.out.println(drums.play());
-
-        System.out.println(Instrument.whatAmI());
 
 
     }

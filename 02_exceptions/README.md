@@ -34,7 +34,7 @@ This module explores exception handling in Java through practical exercises. It 
 ### Level 3 — Cinema Seat Reservations
 
 - Build an interactive console application to reserve, cancel, and display seats and filter reservations by person.
-- Separate application initialization, console interaction, business logic, and the seat model using `Main`, `ConsoleUI`, `ReservationService`, and `Seat`.
+- Separate application initialization, console interaction, business logic, and the seat model using `InstanceMain`, `ConsoleUI`, `ReservationService`, and `Seat`.
 - Use custom unchecked exceptions to handle invalid seat positions, invalid names, and reservation conflicts. Implement `equals()`, `hashCode()`, and `toString()` for seat objects.
 
 <img src="assets/divider.svg" alt="" width="100%">
