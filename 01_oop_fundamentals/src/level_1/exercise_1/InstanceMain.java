@@ -1,5 +1,8 @@
 package level_1.exercise_1;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class InstanceMain {
 
     public static void main(String[] args) {
@@ -8,9 +11,15 @@ public class InstanceMain {
         Instrument saxophone = new WindInstrument("Saxophone", 120.50);
         Instrument drums = new PercussionInstrument("Drums", 200.00);
 
-        System.out.println(guitar.play());
-        System.out.println(saxophone.play());
-        System.out.println(drums.play());
+        List<Instrument> instruments =  new ArrayList<>();
+
+        instruments.add(guitar);
+        instruments.add(saxophone);
+        instruments.add(drums);
+
+        for(Instrument instrument : instruments){
+            System.out.println(instrument.play());
+        }
 
 
     }
