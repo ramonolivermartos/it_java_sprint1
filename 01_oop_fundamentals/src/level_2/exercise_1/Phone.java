@@ -13,9 +13,9 @@ public class Phone {
         this.model = model;
     }
 
-    public String call(int phoneNumber){
+    public String call(String phoneNumber){
 
-        if(String.valueOf(phoneNumber).length() != 9 || phoneNumber <= 0){
+        if(phoneNumber.length() != 9 || phoneNumber.length() <= 0){
             return "Invalid phone number";
         }
 
