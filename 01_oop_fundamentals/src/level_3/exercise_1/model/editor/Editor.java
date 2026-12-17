@@ -1,4 +1,6 @@
-package level_3.exercise_1;
+package level_3.exercise_1.model.editor;
+
+import level_3.exercise_1.model.article.Article;
 
 import java.util.ArrayList;
 

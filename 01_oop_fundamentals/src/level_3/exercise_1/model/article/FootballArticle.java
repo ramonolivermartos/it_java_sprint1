@@ -1,4 +1,4 @@
-package level_3.exercise_1;
+package level_3.exercise_1.model.article;
 
 public class FootballArticle extends Article {
 

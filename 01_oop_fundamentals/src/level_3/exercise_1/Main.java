@@ -3,6 +3,13 @@ package level_3.exercise_1;
 import java.util.ArrayList;
 import java.util.Optional;
 import java.util.Scanner;
+import level_3.exercise_1.model.article.Article;
+import level_3.exercise_1.model.article.BasketballArticle;
+import level_3.exercise_1.model.article.F1Article;
+import level_3.exercise_1.model.article.FootballArticle;
+import level_3.exercise_1.model.article.MotorBikeArticle;
+import level_3.exercise_1.model.article.TennisArticle;
+import level_3.exercise_1.model.editor.Editor;
 
 public class Main {
 
@@ -31,7 +38,7 @@ public class Main {
           5 - Show all articles
           6 - Total Score of Article
           7 - Total Price of Article
-          0 - Exit\
+          0 - Exit
           """);
 
       option = readOption();
