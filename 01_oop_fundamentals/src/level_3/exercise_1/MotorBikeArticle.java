@@ -2,50 +2,47 @@ package level_3.exercise_1;
 
 public class MotorBikeArticle extends Article {
 
-    private String team;
+  private String team;
 
-    public MotorBikeArticle(String headline, String team) {
-        super(headline);
-        this.price = 100;
-        this.score = 3;
-        this.team = team;
-        this.text = "";
+  public MotorBikeArticle(String headline, String team) {
+    super(headline);
+    this.price = 100;
+    this.score = 3;
+    this.team = team;
+    this.text = "";
+  }
 
+  @Override
+  public double calculatePrice() {
 
+    double finalPrice = this.price;
+
+    if (isTopTeam()) {
+      finalPrice += 50;
     }
 
-    @Override
-    public double calculatePrice() {
+    return finalPrice;
+  }
 
-        double finalPrice = this.price;
+  @Override
+  public double calculateScore() {
 
-        if(isTopTeam()){
-            finalPrice += 50;
-        }
+    double finalScore = this.score;
 
-        return finalPrice;
+    if (isTopTeam()) {
+      finalScore += 3;
     }
 
-    @Override
-    public double calculateScore() {
+    return finalScore;
+  }
 
-        double finalScore = this.score;
+  private boolean isTopTeam() {
 
-        if(isTopTeam()){
-            finalScore += 3;
-        }
+    return team.equalsIgnoreCase("Honda") || team.equalsIgnoreCase("Yamaha");
+  }
 
-        return finalScore;
-    }
-
-    private boolean isTopTeam(){
-
-        return team.equalsIgnoreCase("Honda") || team.equalsIgnoreCase("Yamaha");
-    }
-
-    @Override
-    public String toString() {
-        return super.toString() +
-                "\nTeam: " + team;
-    }
+  @Override
+  public String toString() {
+    return super.toString() + "\nTeam: " + team;
+  }
 }
