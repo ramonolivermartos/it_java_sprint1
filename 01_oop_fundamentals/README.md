@@ -45,3 +45,4 @@ This module explores inheritance and polymorphism in Java through practical exer
 - Understand `static`, `final`, and class and instance initialization.
 - Combine class inheritance with multiple interfaces.
 - Manage related objects and apply business rules in a console application.
+- Establish Google Java Style as a code checker 
