@@ -3,7 +3,7 @@
 ## Quin d'aquests atributs pot ser inicialitzat des del constructor?
 
 - `model` and `power` can be initialized in the constructor. `BRAND` cannot,
-  because it is `static`: it belongs to the class, not to each object.
+  because it is `final` `static`: it belongs to the class, not to each object.
 
 ## Quin no es pot modificar mai?
 
