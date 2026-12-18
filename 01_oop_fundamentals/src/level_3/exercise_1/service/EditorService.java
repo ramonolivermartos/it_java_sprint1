@@ -2,6 +2,8 @@ package level_3.exercise_1.service;
 
 import level_3.exercise_1.model.editor.Editor;
 import level_3.exercise_1.repositori.EditorRepository;
+import level_3.exercise_1.validation.DniValidator;
+import level_3.exercise_1.validation.TextValidator;
 
 import java.util.Optional;
 
@@ -14,6 +16,12 @@ public class EditorService {
   }
 
   public boolean saveEditor(String name, String dni) {
+
+    if (!DniValidator.isValid(dni)) {
+      throw new IllegalArgumentException("There was a problem adding the DNI");
+    }
+
+    name = TextValidator.requireNonBlank(name);
 
     Optional<Editor> currentEditor = editorRepository.findEditorByDni(dni);
 
@@ -30,6 +38,10 @@ public class EditorService {
 
   public boolean removeEditor(String dni) {
 
+    if (!DniValidator.isValid(dni)) {
+      throw new IllegalArgumentException("There was a problem adding the DNI");
+    }
+
     Optional<Editor> currentEditor = editorRepository.findEditorByDni(dni);
 
     if (currentEditor.isEmpty()) {
@@ -43,8 +55,10 @@ public class EditorService {
 
   public Optional<Editor> findEditorByDni(String dni) {
 
-    Optional<Editor> currentEditor = editorRepository.findEditorByDni(dni);
+    if (!DniValidator.isValid(dni)) {
+      throw new IllegalArgumentException("There was a problem adding the DNI");
+    }
 
-    return currentEditor;
+      return editorRepository.findEditorByDni(dni);
   }
 }

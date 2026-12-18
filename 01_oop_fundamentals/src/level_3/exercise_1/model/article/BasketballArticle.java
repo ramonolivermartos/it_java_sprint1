@@ -1,5 +1,7 @@
 package level_3.exercise_1.model.article;
 
+import level_3.exercise_1.validation.TextValidator;
+
 import java.math.BigDecimal;
 
 public class BasketballArticle extends Article {
@@ -9,8 +11,8 @@ public class BasketballArticle extends Article {
 
   public BasketballArticle(String header, String league, String club) {
     super(header, BigDecimal.valueOf(250), 4);
-    this.league = league;
-    this.club = club;
+    this.league = TextValidator.requireNonBlank(league);
+    this.club = TextValidator.requireNonBlank(club);
   }
 
   private boolean isTopTeam() {
@@ -23,7 +25,7 @@ public class BasketballArticle extends Article {
 
     BigDecimal finalPrice = getBasePrice();
 
-    if (league.equalsIgnoreCase("Euroliga")) {
+    if (league.equalsIgnoreCase("Euroleague")) {
 
       finalPrice = finalPrice.add(BigDecimal.valueOf(75));
     }
@@ -41,7 +43,7 @@ public class BasketballArticle extends Article {
 
     int finalScore = getBaseScore();
 
-    if (league.equalsIgnoreCase("Euroliga")) {
+    if (league.equalsIgnoreCase("Euroleague")) {
 
       finalScore += 3;
     } else if (league.equalsIgnoreCase("ACB")) {

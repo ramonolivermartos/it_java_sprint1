@@ -2,6 +2,7 @@ package level_3.exercise_1.model.editor;
 
 import level_3.exercise_1.model.article.Article;
 import level_3.exercise_1.validation.DniValidator;
+import level_3.exercise_1.validation.TextValidator;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -12,7 +13,6 @@ public class Editor {
   private String name;
   private static double baseSalary = 1500;
   private final List<Article> articles = new ArrayList<>();
-  private DniValidator dniValidator;
 
   public Editor(String name, String dni) {
 
@@ -20,11 +20,7 @@ public class Editor {
       throw new IllegalArgumentException("There was a problem adding the DNI");
     }
 
-    if (name == null || name.isBlank()) {
-      throw new IllegalArgumentException("The name of the Editor cannot be empty");
-    }
-
-    this.name = name;
+    this.name = TextValidator.requireNonBlank(name);
     this.dni = dni;
   }
 

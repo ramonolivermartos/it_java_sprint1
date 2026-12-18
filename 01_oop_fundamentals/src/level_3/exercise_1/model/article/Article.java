@@ -1,5 +1,7 @@
 package level_3.exercise_1.model.article;
 
+import level_3.exercise_1.validation.TextValidator;
+
 import java.math.BigDecimal;
 
 public abstract class Article {
@@ -11,15 +13,7 @@ public abstract class Article {
 
   public Article(String headline, BigDecimal basePrice, int baseScore) {
 
-    if (headline == null) {
-      throw new IllegalArgumentException("The headline cannot be null");
-    }
-
-    if (headline.isBlank()) {
-      throw new IllegalArgumentException("The headline cannot be empty");
-    }
-
-    this.headline = headline.trim();
+    this.headline = TextValidator.requireNonBlank(headline);
     this.baseScore = baseScore;
     this.basePrice = basePrice;
     this.text = "";

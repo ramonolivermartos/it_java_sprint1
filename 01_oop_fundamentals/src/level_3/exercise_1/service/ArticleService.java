@@ -3,6 +3,8 @@ package level_3.exercise_1.service;
 import level_3.exercise_1.model.article.Article;
 import level_3.exercise_1.model.editor.Editor;
 import level_3.exercise_1.repositori.EditorRepository;
+import level_3.exercise_1.validation.DniValidator;
+import level_3.exercise_1.validation.TextValidator;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -18,6 +20,10 @@ public class ArticleService {
 
   public boolean addArticleToEditor(Article article, String dni) {
 
+    if (!DniValidator.isValid(dni)) {
+      throw new IllegalArgumentException("There was a problem adding the DNI");
+    }
+
     Optional<Editor> targetEditor = editorRepository.findEditorByDni(dni);
 
     if (targetEditor.isEmpty()) {
@@ -30,6 +36,10 @@ public class ArticleService {
   }
 
   public boolean deleteArticle(String dni, String headline) {
+
+    if (!DniValidator.isValid(dni)) {
+      throw new IllegalArgumentException("There was a problem adding the DNI");
+    }
 
     Optional<Editor> targetEditor = editorRepository.findEditorByDni(dni);
 
@@ -51,6 +61,10 @@ public class ArticleService {
   }
 
   public Optional<List<Article>> showAllEditorArticles(String dni) {
+
+    if (!DniValidator.isValid(dni)) {
+      throw new IllegalArgumentException("There was a problem adding the DNI");
+    }
 
     Optional<Editor> targetEditor = editorRepository.findEditorByDni(dni);
 
@@ -109,11 +123,7 @@ public class ArticleService {
 
   private Optional<Article> findArticle(Editor editor, String headline) {
 
-    if (headline == null || headline.isBlank()) {
-      return Optional.empty();
-    }
-
-    headline = headline.trim();
+    headline = TextValidator.requireNonBlank(headline);
 
     for (Article article : editor.getArticles()) {
       if (article.getHeadline().equalsIgnoreCase(headline)) {

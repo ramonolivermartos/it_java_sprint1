@@ -1,5 +1,7 @@
 package level_3.exercise_1.model.article;
 
+import level_3.exercise_1.validation.TextValidator;
+
 import java.math.BigDecimal;
 
 public class MotorBikeArticle extends Article {
@@ -8,7 +10,7 @@ public class MotorBikeArticle extends Article {
 
   public MotorBikeArticle(String headline, String team) {
     super(headline, BigDecimal.valueOf(100), 3);
-    this.team = team;
+    this.team = TextValidator.requireNonBlank(team);
   }
 
   @Override

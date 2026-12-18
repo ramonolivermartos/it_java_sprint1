@@ -1,5 +1,7 @@
 package level_3.exercise_1.model.article;
 
+import level_3.exercise_1.validation.TextValidator;
+
 import java.math.BigDecimal;
 
 public class FootballArticle extends Article {
@@ -10,9 +12,9 @@ public class FootballArticle extends Article {
 
   public FootballArticle(String headline, String league, String club, String player) {
     super(headline, BigDecimal.valueOf(300), 5);
-    this.league = league;
-    this.club = club;
-    this.player = player;
+    this.league = TextValidator.requireNonBlank(league);
+    this.club = TextValidator.requireNonBlank(club);
+    this.player = TextValidator.requireNonBlank(player);
   }
 
   private boolean isTopTeam() {
