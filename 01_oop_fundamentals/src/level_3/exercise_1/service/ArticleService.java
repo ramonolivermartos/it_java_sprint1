@@ -25,6 +25,10 @@ public class ArticleService {
 
   public boolean addArticleToEditor(Article article, String dni) {
 
+    if (article == null) {
+      throw new IllegalArgumentException("The article cannot be null");
+    }
+
     if (!DniValidator.isValid(dni)) {
       throw new IllegalArgumentException("There was a problem adding the DNI");
     }
@@ -35,9 +39,7 @@ public class ArticleService {
       return false;
     }
 
-    targetEditor.get().addArticle(article);
-
-    return true;
+    return targetEditor.get().addArticle(article);
   }
 
   public boolean createFootballArticle(
@@ -56,9 +58,7 @@ public class ArticleService {
     Editor currentEditor = targetEditor.get();
     FootballArticle newFootballArticle = new FootballArticle(headline, league, club, player);
 
-    currentEditor.addArticle(newFootballArticle);
-
-    return true;
+    return currentEditor.addArticle(newFootballArticle);
   }
 
   public boolean createBasketballArticle(String dni, String headline, String league, String club) {
@@ -76,9 +76,7 @@ public class ArticleService {
     Editor currentEditor = targetEditor.get();
     BasketballArticle newBasketballArticle = new BasketballArticle(headline, league, club);
 
-    currentEditor.addArticle(newBasketballArticle);
-
-    return true;
+    return currentEditor.addArticle(newBasketballArticle);
   }
 
   public boolean createF1Article(String dni, String headline, String racingTeam) {
@@ -96,9 +94,7 @@ public class ArticleService {
     Editor currentEditor = targetEditor.get();
     F1Article newF1Article = new F1Article(headline, racingTeam);
 
-    currentEditor.addArticle(newF1Article);
-
-    return true;
+    return currentEditor.addArticle(newF1Article);
   }
 
   public boolean createTennisArticle(String dni, String headline, String league, String player) {
@@ -116,9 +112,7 @@ public class ArticleService {
     Editor currentEditor = targetEditor.get();
     TennisArticle newTennisArticle = new TennisArticle(headline, league, player);
 
-    currentEditor.addArticle(newTennisArticle);
-
-    return true;
+    return currentEditor.addArticle(newTennisArticle);
   }
 
   public boolean createMotorBikeArticle(String dni, String headline, String team) {
@@ -136,9 +130,7 @@ public class ArticleService {
     Editor currentEditor = targetEditor.get();
     MotorBikeArticle newMotorBikeArticle = new MotorBikeArticle(headline, team);
 
-    currentEditor.addArticle(newMotorBikeArticle);
-
-    return true;
+    return currentEditor.addArticle(newMotorBikeArticle);
   }
 
   public boolean deleteArticle(String dni, String headline) {
@@ -146,6 +138,8 @@ public class ArticleService {
     if (!DniValidator.isValid(dni)) {
       throw new IllegalArgumentException("There was a problem adding the DNI");
     }
+
+    headline = TextValidator.requireNonBlank(headline);
 
     Optional<Editor> targetEditor = editorRepository.findEditorByDni(dni);
 
@@ -185,12 +179,18 @@ public class ArticleService {
     return Optional.of(currentArticles);
   }
 
-  public int showArticleScore(String dni, String headline) {
+  public Optional<Integer> showArticleScore(String dni, String headline) {
+
+    if (!DniValidator.isValid(dni)) {
+      throw new IllegalArgumentException("There was a problem adding the DNI");
+    }
+
+    headline = TextValidator.requireNonBlank(headline);
 
     Optional<Editor> targetEditor = editorRepository.findEditorByDni(dni);
 
     if (targetEditor.isEmpty()) {
-      return -1;
+      return Optional.empty();
     }
 
     Editor currentEditor = targetEditor.get();
@@ -198,20 +198,26 @@ public class ArticleService {
     Optional<Article> targetArticle = findArticle(currentEditor, headline);
 
     if (targetArticle.isEmpty()) {
-      return -1;
+      return Optional.empty();
     }
 
     Article currentArticle = targetArticle.get();
 
-    return currentArticle.calculateScore();
+    return Optional.of(currentArticle.calculateScore());
   }
 
-  public BigDecimal showArticlePrice(String dni, String headline) {
+  public Optional<BigDecimal> showArticlePrice(String dni, String headline) {
+
+    if (!DniValidator.isValid(dni)) {
+      throw new IllegalArgumentException("There was a problem adding the DNI");
+    }
+
+    headline = TextValidator.requireNonBlank(headline);
 
     Optional<Editor> targetEditor = editorRepository.findEditorByDni(dni);
 
     if (targetEditor.isEmpty()) {
-      return BigDecimal.valueOf(-1);
+      return Optional.empty();
     }
 
     Editor currentEditor = targetEditor.get();
@@ -219,17 +225,15 @@ public class ArticleService {
     Optional<Article> targetArticle = findArticle(currentEditor, headline);
 
     if (targetArticle.isEmpty()) {
-      return BigDecimal.valueOf(-1);
+      return Optional.empty();
     }
 
     Article currentArticle = targetArticle.get();
 
-    return currentArticle.calculatePrice();
+    return Optional.of(currentArticle.calculatePrice());
   }
 
   private Optional<Article> findArticle(Editor editor, String headline) {
-
-    headline = TextValidator.requireNonBlank(headline);
 
     for (Article article : editor.getArticles()) {
       if (article.getHeadline().equalsIgnoreCase(headline)) {

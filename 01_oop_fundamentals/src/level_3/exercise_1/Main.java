@@ -265,9 +265,9 @@ public class Main {
 
     FootballArticle newFootballArticle = new FootballArticle(headline, league, club, player);
 
-    editor.addArticle(newFootballArticle);
-
-    return "Football article added successfully";
+    return editor.addArticle(newFootballArticle)
+        ? "Football article added successfully"
+        : "An article with that headline already exists";
   }
 
   public static String createBasketballArticle(Editor editor, String headline) {
@@ -277,9 +277,9 @@ public class Main {
     String club = input.nextLine();
 
     BasketballArticle newBasketballArticle = new BasketballArticle(headline, league, club);
-    editor.addArticle(newBasketballArticle);
-
-    return "Basketball article added successfully";
+    return editor.addArticle(newBasketballArticle)
+        ? "Basketball article added successfully"
+        : "An article with that headline already exists";
   }
 
   public static String createF1Article(Editor editor, String headline) {
@@ -287,9 +287,9 @@ public class Main {
     String racingTeam = input.nextLine();
 
     F1Article newF1Article = new F1Article(headline, racingTeam);
-    editor.addArticle(newF1Article);
-
-    return "F1 article added successfully";
+    return editor.addArticle(newF1Article)
+        ? "F1 article added successfully"
+        : "An article with that headline already exists";
   }
 
   public static String createTennisArticle(Editor editor, String headline) {
@@ -299,9 +299,9 @@ public class Main {
     String player = input.nextLine();
 
     TennisArticle newTennisArticle = new TennisArticle(headline, league, player);
-    editor.addArticle(newTennisArticle);
-
-    return "Tennis article added successfully";
+    return editor.addArticle(newTennisArticle)
+        ? "Tennis article added successfully"
+        : "An article with that headline already exists";
   }
 
   public static String createMotorBikeArticle(Editor editor, String headline) {
@@ -309,8 +309,8 @@ public class Main {
     String team = input.nextLine();
 
     MotorBikeArticle newMotorBikeArticle = new MotorBikeArticle(headline, team);
-    editor.addArticle(newMotorBikeArticle);
-
-    return "MotorBike article added successfully";
+    return editor.addArticle(newMotorBikeArticle)
+        ? "MotorBike article added successfully"
+        : "An article with that headline already exists";
   }
 }

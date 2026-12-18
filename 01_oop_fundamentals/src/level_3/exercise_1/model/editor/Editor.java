@@ -37,7 +37,7 @@ public class Editor {
     baseSalary = salary;
   }
 
-  public void addArticle(Article article) {
+  public boolean addArticle(Article article) {
 
     if (article == null) {
       throw new IllegalArgumentException("The article cannot be null");
@@ -45,11 +45,13 @@ public class Editor {
 
     for (Article targetArticle : this.articles) {
       if (targetArticle.getHeadline().equalsIgnoreCase(article.getHeadline())) {
-        throw new IllegalArgumentException(("An article with that headline already exists"));
+        return false;
       }
     }
 
     this.articles.add(article);
+
+    return true;
   }
 
   public void removeArticle(Article article) {
