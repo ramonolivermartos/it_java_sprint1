@@ -1,6 +1,7 @@
 package level_3.exercise_1.model.editor;
 
 import level_3.exercise_1.model.article.Article;
+import level_3.exercise_1.validation.DniValidator;
 
 import java.util.ArrayList;
 
@@ -10,16 +11,25 @@ public class Editor {
   private String name;
   private static double salary = 1500;
   private ArrayList<Article> articles = new ArrayList<>();
+  private DniValidator dniValidator;
 
-  public Editor(String dni, String name) {
+  public Editor(String name, String dni) {
 
-    this.dni = dni;
+    if (!DniValidator.isValid(dni)) {
+      throw new IllegalArgumentException("Invalid DNI");
+    }
+
+    if (name == null || name.isBlank()) {
+      throw new IllegalArgumentException("Invalid name");
+    }
+
     this.name = name;
+    this.dni = dni;
     this.articles = new ArrayList<>();
   }
 
   public String getDni() {
-    return dni;
+    return this.dni;
   }
 
   public void addArticle(Article article) {
