@@ -29,11 +29,47 @@ public class ArticleService {
     return true;
   }
 
-  public boolean deleteArticle() {}
+  public boolean deleteArticle(String dni, String headline) {
+
+    Optional<Editor> targetEditor = editorRepository.findEditorByDni(dni);
+
+    if (targetEditor.isEmpty()) {
+      return false;
+    }
+
+    Editor currentEditor = targetEditor.get();
+
+    Optional<Article> targetArticle = findArticle(currentEditor, headline);
+
+    if (targetArticle.isEmpty()) {
+      return false;
+    }
+
+    currentEditor.removeArticle(targetArticle.get());
+
+    return true;
+  }
 
   public List<Article> showAllEditorArticles() {}
 
   public int showArticleScore(String headline) {}
 
   public BigDecimal showArticlePrice(String headline) {}
+
+  private Optional<Article> findArticle(Editor editor, String headline) {
+
+    if (headline == null || headline.isBlank()) {
+      return Optional.empty();
+    }
+
+    headline = headline.trim();
+
+    for (Article article : editor.getArticles()) {
+      if (article.getHeadline().equalsIgnoreCase(headline)) {
+        return Optional.of(article);
+      }
+    }
+
+    return Optional.empty();
+  }
 }
