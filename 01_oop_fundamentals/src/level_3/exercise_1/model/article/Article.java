@@ -15,7 +15,7 @@ public abstract class Article {
       throw new IllegalArgumentException("There was a problem reading the headline");
     }
 
-    if(headline.isBlank()){
+    if (headline.isBlank()) {
       throw new IllegalArgumentException("There was a problem reading the headline");
     }
 
