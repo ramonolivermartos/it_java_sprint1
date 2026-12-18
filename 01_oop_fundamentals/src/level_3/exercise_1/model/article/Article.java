@@ -12,11 +12,11 @@ public abstract class Article {
   public Article(String headline, BigDecimal basePrice, int baseScore) {
 
     if (headline == null) {
-      throw new IllegalArgumentException("There was a problem reading the headline");
+      throw new IllegalArgumentException("The headline cannot be null");
     }
 
     if (headline.isBlank()) {
-      throw new IllegalArgumentException("There was a problem reading the headline");
+      throw new IllegalArgumentException("The headline cannot be empty");
     }
 
     this.headline = headline.trim();

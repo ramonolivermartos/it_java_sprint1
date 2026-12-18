@@ -16,11 +16,11 @@ public class Editor {
   public Editor(String name, String dni) {
 
     if (!DniValidator.isValid(dni)) {
-      throw new IllegalArgumentException("Invalid DNI");
+      throw new IllegalArgumentException("There was a problem adding the DNI");
     }
 
-    if (name == null || name.isBlank()) {
-      throw new IllegalArgumentException("Invalid name");
+    if(name == null || name.isBlank()){
+      throw new IllegalArgumentException("The name of the Editor cannot be empty");
     }
 
     this.name = name;
@@ -42,6 +42,16 @@ public class Editor {
   }
 
   public void addArticle(Article article) {
+
+    if (article == null) {
+      throw new IllegalArgumentException("The article cannot be null");
+    }
+
+    for (Article targetArticle : this.articles) {
+      if (targetArticle.getHeadline().equalsIgnoreCase(article.getHeadline())) {
+        throw new IllegalArgumentException(("An article with that headline already exists"));
+      }
+    }
 
     this.articles.add(article);
   }
