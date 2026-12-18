@@ -9,7 +9,7 @@ public class Editor {
 
   private final String dni;
   private String name;
-  private static double salary = 1500;
+  private static double baseSalary = 1500;
   private ArrayList<Article> articles = new ArrayList<>();
   private DniValidator dniValidator;
 
@@ -30,6 +30,15 @@ public class Editor {
 
   public String getDni() {
     return this.dni;
+  }
+
+  public static double getSalary() {
+
+    return baseSalary;
+  }
+
+  public static void setSalary(double salary) {
+    baseSalary = salary;
   }
 
   public void addArticle(Article article) {
