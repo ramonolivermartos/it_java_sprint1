@@ -50,11 +50,62 @@ public class ArticleService {
     return true;
   }
 
-  public List<Article> showAllEditorArticles() {}
+  public Optional<List<Article>> showAllEditorArticles(String dni) {
 
-  public int showArticleScore(String headline) {}
+    Optional<Editor> targetEditor = editorRepository.findEditorByDni(dni);
 
-  public BigDecimal showArticlePrice(String headline) {}
+    if (targetEditor.isEmpty()) {
+      return Optional.empty();
+    }
+
+    Editor currentEditor = targetEditor.get();
+
+    List<Article> currentArticles = currentEditor.getArticles();
+
+    return Optional.of(currentArticles);
+  }
+
+  public int showArticleScore(String dni, String headline) {
+
+    Optional<Editor> targetEditor = editorRepository.findEditorByDni(dni);
+
+    if (targetEditor.isEmpty()) {
+      return -1;
+    }
+
+    Editor currentEditor = targetEditor.get();
+
+    Optional<Article> targetArticle = findArticle(currentEditor, headline);
+
+    if (targetArticle.isEmpty()) {
+      return -1;
+    }
+
+    Article currentArticle = targetArticle.get();
+
+    return currentArticle.calculateScore();
+  }
+
+  public BigDecimal showArticlePrice(String dni, String headline) {
+
+    Optional<Editor> targetEditor = editorRepository.findEditorByDni(dni);
+
+    if (targetEditor.isEmpty()) {
+      return BigDecimal.valueOf(-1);
+    }
+
+    Editor currentEditor = targetEditor.get();
+
+    Optional<Article> targetArticle = findArticle(currentEditor, headline);
+
+    if (targetArticle.isEmpty()) {
+      return BigDecimal.valueOf(-1);
+    }
+
+    Article currentArticle = targetArticle.get();
+
+    return currentArticle.calculatePrice();
+  }
 
   private Optional<Article> findArticle(Editor editor, String headline) {
 

@@ -4,13 +4,14 @@ import level_3.exercise_1.model.article.Article;
 import level_3.exercise_1.validation.DniValidator;
 
 import java.util.ArrayList;
+import java.util.List;
 
 public class Editor {
 
   private final String dni;
   private String name;
   private static double baseSalary = 1500;
-  private ArrayList<Article> articles = new ArrayList<>();
+  private final List<Article> articles = new ArrayList<>();
   private DniValidator dniValidator;
 
   public Editor(String name, String dni) {
@@ -19,13 +20,12 @@ public class Editor {
       throw new IllegalArgumentException("There was a problem adding the DNI");
     }
 
-    if(name == null || name.isBlank()){
+    if (name == null || name.isBlank()) {
       throw new IllegalArgumentException("The name of the Editor cannot be empty");
     }
 
     this.name = name;
     this.dni = dni;
-    this.articles = new ArrayList<>();
   }
 
   public String getDni() {
@@ -61,9 +61,9 @@ public class Editor {
     this.articles.remove(article);
   }
 
-  public ArrayList<Article> getArticles() {
+  public List<Article> getArticles() {
 
-    return this.articles;
+    return List.copyOf(articles);
   }
 
   @Override
