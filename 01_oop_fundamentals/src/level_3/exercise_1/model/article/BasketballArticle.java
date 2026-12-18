@@ -1,17 +1,16 @@
 package level_3.exercise_1.model.article;
 
+import java.math.BigDecimal;
+
 public class BasketballArticle extends Article {
 
   private String league;
   private String club;
 
   public BasketballArticle(String header, String league, String club) {
-    super(header);
-    this.price = 250;
-    this.score = 4;
+    super(header, BigDecimal.valueOf(250), 4);
     this.league = league;
     this.club = club;
-    this.text = "";
   }
 
   private boolean isTopTeam() {
@@ -20,27 +19,27 @@ public class BasketballArticle extends Article {
   }
 
   @Override
-  public double calculatePrice() {
+  public BigDecimal calculatePrice() {
 
-    double finalPrice = this.price;
+    BigDecimal finalPrice = getBasePrice();
 
     if (league.equalsIgnoreCase("Euroliga")) {
 
-      finalPrice += 75;
+      finalPrice = finalPrice.add(BigDecimal.valueOf(75));
     }
 
     if (isTopTeam()) {
 
-      finalPrice += 75;
+      finalPrice = finalPrice.add(BigDecimal.valueOf(75));
     }
 
     return finalPrice;
   }
 
   @Override
-  public double calculateScore() {
+  public int calculateScore() {
 
-    double finalScore = this.score;
+    int finalScore = getBaseScore();
 
     if (league.equalsIgnoreCase("Euroliga")) {
 

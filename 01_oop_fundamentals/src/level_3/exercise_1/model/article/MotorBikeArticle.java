@@ -1,33 +1,32 @@
 package level_3.exercise_1.model.article;
 
+import java.math.BigDecimal;
+
 public class MotorBikeArticle extends Article {
 
   private String team;
 
   public MotorBikeArticle(String headline, String team) {
-    super(headline);
-    this.price = 100;
-    this.score = 3;
+    super(headline, BigDecimal.valueOf(100), 3);
     this.team = team;
-    this.text = "";
   }
 
   @Override
-  public double calculatePrice() {
+  public BigDecimal calculatePrice() {
 
-    double finalPrice = this.price;
+    BigDecimal finalPrice = getBasePrice();
 
     if (isTopTeam()) {
-      finalPrice += 50;
+      finalPrice = finalPrice.add(BigDecimal.valueOf(50));
     }
 
     return finalPrice;
   }
 
   @Override
-  public double calculateScore() {
+  public int calculateScore() {
 
-    double finalScore = this.score;
+    int finalScore = getBaseScore();
 
     if (isTopTeam()) {
       finalScore += 3;

@@ -1,15 +1,14 @@
 package level_3.exercise_1.model.article;
 
+import java.math.BigDecimal;
+
 public class F1Article extends Article {
 
   private String racingTeam;
 
   public F1Article(String headline, String racingTeam) {
-    super(headline);
+    super(headline, BigDecimal.valueOf(100), 4);
     this.racingTeam = racingTeam;
-    this.price = 100;
-    this.score = 4;
-    this.text = "";
   }
 
   private boolean isTopTeam() {
@@ -18,9 +17,9 @@ public class F1Article extends Article {
   }
 
   @Override
-  public double calculateScore() {
+  public int calculateScore() {
 
-    double finalScore = this.score;
+    int finalScore = getBaseScore();
 
     if (isTopTeam()) {
 
@@ -31,13 +30,13 @@ public class F1Article extends Article {
   }
 
   @Override
-  public double calculatePrice() {
+  public BigDecimal calculatePrice() {
 
-    double finalPrice = this.price;
+    BigDecimal finalPrice = getBasePrice();
 
     if (isTopTeam()) {
 
-      finalPrice += 50;
+      finalPrice = finalPrice.add(BigDecimal.valueOf(50));
     }
 
     return finalPrice;

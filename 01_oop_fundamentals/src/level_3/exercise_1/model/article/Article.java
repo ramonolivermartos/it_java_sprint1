@@ -1,20 +1,27 @@
 package level_3.exercise_1.model.article;
 
+import java.math.BigDecimal;
+
 public abstract class Article {
 
   private String headline;
   protected String text;
-  protected double score;
-  protected double price;
+  private final int baseScore;
+  private final BigDecimal basePrice;
 
-  public Article(String headline) {
+  public Article(String headline, BigDecimal basePrice, int baseScore) {
 
-    if (headline.length() > 50) {
-      throw new IllegalArgumentException("The headline cannot have more than 50 characters");
+    if (headline == null) {
+      throw new IllegalArgumentException("There was a problem reading the headline");
     }
-    this.headline = headline;
-    this.score = 0;
-    this.price = 0;
+
+    if(headline.isBlank()){
+      throw new IllegalArgumentException("There was a problem reading the headline");
+    }
+
+    this.headline = headline.trim();
+    this.baseScore = baseScore;
+    this.basePrice = basePrice;
     this.text = "";
   }
 
@@ -26,19 +33,20 @@ public abstract class Article {
     this.text = text;
   }
 
-  public abstract double calculateScore();
+  protected int getBaseScore() {
+    return baseScore;
+  }
 
-  public abstract double calculatePrice();
+  protected BigDecimal getBasePrice() {
+    return basePrice;
+  }
+
+  public abstract int calculateScore();
+
+  public abstract BigDecimal calculatePrice();
 
   @Override
   public String toString() {
-    return "Headline: "
-        + headline
-        + "\nText: "
-        + text
-        + "\nPrice: "
-        + calculatePrice()
-        + "\nScore: "
-        + calculateScore();
+    return "Headline: " + headline;
   }
 }
