@@ -37,6 +37,7 @@ public class AddArticleMenu {
           switch (option) {
             case 1 -> createFootballArticle();
             case 2 -> createBasketballArticle();
+            case 3 -> createF1Article();
             case 0 -> "Exiting...";
             default -> "Invalid option";
           };
@@ -81,7 +82,20 @@ public class AddArticleMenu {
     }
   }
 
-  private void createF1Article() {}
+  private String createF1Article() {
+
+    String dni = InputReader.readDni(input);
+    String headline = InputReader.readHeadline(input);
+
+    System.out.println("Racing team:");
+    String racingTeam = input.nextLine();
+
+    if (articleService.createF1Article(dni, headline, racingTeam)) {
+      return "F1 article created successfully";
+    } else {
+      return "There was a problem adding the article";
+    }
+  }
 
   private void createTennisArticle() {}
 
