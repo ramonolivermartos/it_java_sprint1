@@ -1,8 +1,11 @@
 package level_3.exercise_1.view;
 
+import level_3.exercise_1.model.article.Article;
 import level_3.exercise_1.service.ArticleService;
 import level_3.exercise_1.service.EditorService;
 
+import java.util.List;
+import java.util.Optional;
 import java.util.Scanner;
 
 public class MainMenu {
@@ -64,11 +67,48 @@ public class MainMenu {
     }
   }
 
-  private String deleteArticle() {}
+  private String deleteArticle() {
 
-  private String showAllEditorArticles() {}
+    String dni = InputReader.readDni(input);
+    String headline = InputReader.readHeadline(input);
 
-  private String showArticleScore() {}
+    if (articleService.deleteArticle(dni, headline)) {
+      return "Article deleted successfully";
+    } else {
+      return "There was a problem deleting the article";
+    }
+  }
+
+  private String showAllEditorArticles() {
+
+    String dni = InputReader.readDni(input);
+
+    Optional<List<Article>> articles = articleService.showAllEditorArticles(dni);
+
+    if (articles.isPresent()) {
+      for (Article article : articles.get()) {
+        System.out.println(article.getHeadline());
+      }
+      return "No more articles in the editor list";
+
+    } else {
+      return "There was a problem showing the articles. Maybe don't exist";
+    }
+  }
+
+  private String showArticleScore() {
+
+    String dni = InputReader.readDni(input);
+    String headline = InputReader.readHeadline(input);
+
+    Optional<Integer> score = articleService.showArticleScore(dni, headline);
+
+    if(score.isPresent()){
+      return "The score is: " + score.get();
+    }else{
+      return "There was a problem showing the score";
+    }
+  }
 
   private String showArticlePrice() {}
 }
