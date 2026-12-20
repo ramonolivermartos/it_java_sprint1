@@ -29,18 +29,40 @@ public class MainMenu {
 
   public void menu() {
 
-    System.out.println(
-        """
-        Select an option ->
-        1 - Register new editor
-        2 - Remove editor
-        3 - Add article to editor
-        4 - Remove article
-        5 - Show all articles
-        6 - Total Score of Article
-        7 - Total Price of Article
-        0 - Exit
-        """);
+    int option = 1;
+
+    while (option != 0) {
+
+      System.out.println(
+          """
+          Select an option ->
+          1 - Register new editor
+          2 - Remove editor
+          3 - Add article to editor
+          4 - Remove article
+          5 - Show all articles
+          6 - Total Score of Article
+          7 - Total Price of Article
+          0 - Exit
+          """);
+
+      option = InputReader.readOption(input);
+
+      String result =
+          switch (option) {
+            case 1 -> saveEditor();
+            case 2 -> removeEditor();
+            case 3 -> addArticle();
+            case 4 -> deleteArticle();
+            case 5 -> showAllEditorArticles();
+            case 6 -> showArticleScore();
+            case 7 -> showArticlePrice();
+            case 0 -> "Exiting...";
+            default -> "Invalid option";
+          };
+
+      System.out.println(result);
+    }
   }
 
   private String saveEditor() {
@@ -66,6 +88,13 @@ public class MainMenu {
     } else {
       return "There was a problem deleting editor";
     }
+  }
+
+  private String addArticle() {
+
+    addArticleMenu.menu();
+
+    return "Back to main menu";
   }
 
   private String deleteArticle() {
