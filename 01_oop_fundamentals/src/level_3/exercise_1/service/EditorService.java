@@ -59,6 +59,6 @@ public class EditorService {
       throw new IllegalArgumentException("There was a problem adding the DNI");
     }
 
-      return editorRepository.findEditorByDni(dni);
+    return editorRepository.findEditorByDni(dni);
   }
 }

@@ -32,7 +32,7 @@ public class FootballArticle extends Article {
 
     BigDecimal finalPrice = getBasePrice();
 
-    if (league.equalsIgnoreCase("Lliga de Campions")) {
+    if (league.equalsIgnoreCase("Champions League")) {
 
       finalPrice = finalPrice.add(BigDecimal.valueOf(100));
     }
@@ -55,11 +55,11 @@ public class FootballArticle extends Article {
 
     int finalScore = getBaseScore();
 
-    if (league.equalsIgnoreCase("Lliga de Campions")) {
+    if (league.equalsIgnoreCase("Champions League")) {
 
       finalScore += 3;
 
-    } else if (league.equalsIgnoreCase("Lliga")) {
+    } else if (league.equalsIgnoreCase("La Liga")) {
 
       finalScore += 2;
     }
