@@ -4,6 +4,7 @@ import level_3.exercise_1.model.article.Article;
 import level_3.exercise_1.service.ArticleService;
 import level_3.exercise_1.service.EditorService;
 
+import java.math.BigDecimal;
 import java.util.List;
 import java.util.Optional;
 import java.util.Scanner;
@@ -103,12 +104,24 @@ public class MainMenu {
 
     Optional<Integer> score = articleService.showArticleScore(dni, headline);
 
-    if(score.isPresent()){
+    if (score.isPresent()) {
       return "The score is: " + score.get();
-    }else{
+    } else {
       return "There was a problem showing the score";
     }
   }
 
-  private String showArticlePrice() {}
+  private String showArticlePrice() {
+
+    String dni = InputReader.readDni(input);
+    String headline = InputReader.readHeadline(input);
+
+    Optional<BigDecimal> price = articleService.showArticlePrice(dni, headline);
+
+    if (price.isPresent()) {
+      return "The price is: " + price.get();
+    } else {
+      return "There was a problem showing the score";
+    }
+  }
 }
