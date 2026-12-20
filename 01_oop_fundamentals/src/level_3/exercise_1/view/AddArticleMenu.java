@@ -38,6 +38,7 @@ public class AddArticleMenu {
             case 1 -> createFootballArticle();
             case 2 -> createBasketballArticle();
             case 3 -> createF1Article();
+            case 4 -> createTennisArticle();
             case 0 -> "Exiting...";
             default -> "Invalid option";
           };
@@ -97,7 +98,22 @@ public class AddArticleMenu {
     }
   }
 
-  private void createTennisArticle() {}
+  private String createTennisArticle() {
+
+    String dni = InputReader.readDni(input);
+    String headline = InputReader.readHeadline(input);
+
+    System.out.println("League:");
+    String league = input.nextLine();
+    System.out.println("Player:");
+    String player = input.nextLine();
+
+    if (articleService.createTennisArticle(dni, headline, league, player)) {
+      return "Tennis article created successfully";
+    } else {
+      return "There was a problem adding the article";
+    }
+  }
 
   private void createMotorBikeArticle() {}
 }
