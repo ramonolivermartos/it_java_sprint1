@@ -72,10 +72,14 @@ public class MainMenu {
     System.out.println("Name:");
     String name = input.nextLine();
 
-    if (editorService.saveEditor(name, dni)) {
-      return "Editor saved successfully";
-    } else {
-      return "There was a problem saving editor";
+    try {
+      if (editorService.saveEditor(name, dni)) {
+        return "Editor saved successfully";
+      } else {
+        return "There was a problem saving editor";
+      }
+    } catch (IllegalArgumentException e) {
+      return e.getMessage();
     }
   }
 
@@ -83,10 +87,14 @@ public class MainMenu {
 
     String dni = InputReader.readDni(input);
 
-    if (editorService.removeEditor(dni)) {
-      return "Editor deleted successfully";
-    } else {
-      return "There was a problem deleting editor";
+    try {
+      if (editorService.removeEditor(dni)) {
+        return "Editor deleted successfully";
+      } else {
+        return "There was a problem deleting editor";
+      }
+    } catch (IllegalArgumentException e) {
+      return e.getMessage();
     }
   }
 
@@ -102,10 +110,14 @@ public class MainMenu {
     String dni = InputReader.readDni(input);
     String headline = InputReader.readHeadline(input);
 
-    if (articleService.deleteArticle(dni, headline)) {
-      return "Article deleted successfully";
-    } else {
-      return "There was a problem deleting the article";
+    try {
+      if (articleService.deleteArticle(dni, headline)) {
+        return "Article deleted successfully";
+      } else {
+        return "There was a problem deleting the article";
+      }
+    } catch (IllegalArgumentException e) {
+      return e.getMessage();
     }
   }
 
@@ -113,16 +125,20 @@ public class MainMenu {
 
     String dni = InputReader.readDni(input);
 
-    Optional<List<Article>> articles = articleService.showAllEditorArticles(dni);
+    try {
+      Optional<List<Article>> articles = articleService.showAllEditorArticles(dni);
 
-    if (articles.isPresent()) {
-      for (Article article : articles.get()) {
-        System.out.println(article.getHeadline());
+      if (articles.isPresent()) {
+        for (Article article : articles.get()) {
+          System.out.println(article.getHeadline());
+        }
+        return "No more articles in the editor list";
+
+      } else {
+        return "There was a problem showing the articles. Maybe don't exist";
       }
-      return "No more articles in the editor list";
-
-    } else {
-      return "There was a problem showing the articles. Maybe don't exist";
+    } catch (IllegalArgumentException e) {
+      return e.getMessage();
     }
   }
 
@@ -131,12 +147,16 @@ public class MainMenu {
     String dni = InputReader.readDni(input);
     String headline = InputReader.readHeadline(input);
 
-    Optional<Integer> score = articleService.showArticleScore(dni, headline);
+    try {
+      Optional<Integer> score = articleService.showArticleScore(dni, headline);
 
-    if (score.isPresent()) {
-      return "The score is: " + score.get();
-    } else {
-      return "There was a problem showing the score";
+      if (score.isPresent()) {
+        return "The score is: " + score.get();
+      } else {
+        return "There was a problem showing the score";
+      }
+    } catch (IllegalArgumentException e) {
+      return e.getMessage();
     }
   }
 
@@ -145,12 +165,16 @@ public class MainMenu {
     String dni = InputReader.readDni(input);
     String headline = InputReader.readHeadline(input);
 
-    Optional<BigDecimal> price = articleService.showArticlePrice(dni, headline);
+    try {
+      Optional<BigDecimal> price = articleService.showArticlePrice(dni, headline);
 
-    if (price.isPresent()) {
-      return "The price is: " + price.get();
-    } else {
-      return "There was a problem showing the score";
+      if (price.isPresent()) {
+        return "The price is: " + price.get();
+      } else {
+        return "There was a problem showing the score";
+      }
+    } catch (IllegalArgumentException e) {
+      return e.getMessage();
     }
   }
 }
