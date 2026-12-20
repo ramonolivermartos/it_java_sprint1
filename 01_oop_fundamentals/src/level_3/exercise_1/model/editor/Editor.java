@@ -1,0 +1,71 @@
+package level_3.exercise_1.model.editor;
+
+import level_3.exercise_1.model.article.Article;
+import level_3.exercise_1.validation.DniValidator;
+import level_3.exercise_1.validation.TextValidator;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class Editor {
+
+  private final String dni;
+  private String name;
+  private static double baseSalary = 1500;
+  private final List<Article> articles = new ArrayList<>();
+
+  public Editor(String name, String dni) {
+
+    if (!DniValidator.isValid(dni)) {
+      throw new IllegalArgumentException("There was a problem adding the DNI");
+    }
+
+    this.name = TextValidator.requireNonBlank(name);
+    this.dni = dni;
+  }
+
+  public String getDni() {
+    return this.dni;
+  }
+
+  public static double getSalary() {
+
+    return baseSalary;
+  }
+
+  public static void setSalary(double salary) {
+    baseSalary = salary;
+  }
+
+  public boolean addArticle(Article article) {
+
+    if (article == null) {
+      throw new IllegalArgumentException("The article cannot be null");
+    }
+
+    for (Article targetArticle : this.articles) {
+      if (targetArticle.getHeadline().equalsIgnoreCase(article.getHeadline())) {
+        return false;
+      }
+    }
+
+    this.articles.add(article);
+
+    return true;
+  }
+
+  public void removeArticle(Article article) {
+
+    this.articles.remove(article);
+  }
+
+  public List<Article> getArticles() {
+
+    return List.copyOf(articles);
+  }
+
+  @Override
+  public String toString() {
+    return "Editor(dni= " + dni + ", name= " + name + ")";
+  }
+}

@@ -3,12 +3,20 @@ package level_1.exercise_2;
 public class Car {
 
     private static final String BRAND = "Mercedes";
-    private String model;
+    private static String model;
     private final int power;
 
     public Car(String model, int power){
-        this.model = model;
+        Car.model = model;
         this.power = power;
+    }
+
+    public String getModel(){
+        return Car.model;
+    }
+
+    public String setModel(String model){
+        return Car.model = model;
     }
 
     public static String brake(){
