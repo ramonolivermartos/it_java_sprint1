@@ -53,7 +53,16 @@ public class MainMenu {
     }
   }
 
-  private String removeEditor() {}
+  private String removeEditor() {
+
+    String dni = InputReader.readDni(input);
+
+    if (editorService.removeEditor(dni)) {
+      return "Editor deleted successfully";
+    } else {
+      return "There was a problem deleting editor";
+    }
+  }
 
   private String deleteArticle() {}
 
