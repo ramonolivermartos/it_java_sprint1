@@ -39,7 +39,19 @@ public class MainMenu {
         """);
   }
 
-  private String saveEditor() {}
+  private String saveEditor() {
+
+    String dni = InputReader.readDni(input);
+
+    System.out.println("Name:");
+    String name = input.nextLine();
+
+    if (editorService.saveEditor(name, dni)) {
+      return "Editor saved successfully";
+    } else {
+      return "There was a problem saving editor";
+    }
+  }
 
   private String removeEditor() {}
 
