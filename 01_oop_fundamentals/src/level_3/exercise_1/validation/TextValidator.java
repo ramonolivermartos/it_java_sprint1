@@ -2,6 +2,8 @@ package level_3.exercise_1.validation;
 
 public final class TextValidator {
 
+  private TextValidator() {}
+
   public static String requireNonBlank(String text) {
 
     if (text == null) {
@@ -11,6 +13,6 @@ public final class TextValidator {
       throw new IllegalArgumentException("The text cannot be empty");
     }
 
-      return text.trim();
+    return text.trim();
   }
 }
