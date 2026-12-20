@@ -23,7 +23,7 @@ public class ArticleService {
     this.editorRepository = editorRepository;
   }
 
-  public boolean addArticleToEditor(Article article, String dni) {
+  private boolean addArticleToEditor(Article article, String dni) {
 
     if (article == null) {
       throw new IllegalArgumentException("The article cannot be null");
@@ -45,92 +45,37 @@ public class ArticleService {
   public boolean createFootballArticle(
       String dni, String headline, String league, String club, String player) {
 
-    if (!DniValidator.isValid(dni)) {
-      throw new IllegalArgumentException("There was a problem adding the DNI");
-    }
-
-    Optional<Editor> targetEditor = editorRepository.findEditorByDni(dni);
-
-    if (targetEditor.isEmpty()) {
-      return false;
-    }
-
-    Editor currentEditor = targetEditor.get();
     FootballArticle newFootballArticle = new FootballArticle(headline, league, club, player);
 
-    return currentEditor.addArticle(newFootballArticle);
+    return addArticleToEditor(newFootballArticle, dni);
   }
 
   public boolean createBasketballArticle(String dni, String headline, String league, String club) {
 
-    if (!DniValidator.isValid(dni)) {
-      throw new IllegalArgumentException("There was a problem adding the DNI");
-    }
-
-    Optional<Editor> targetEditor = editorRepository.findEditorByDni(dni);
-
-    if (targetEditor.isEmpty()) {
-      return false;
-    }
-
-    Editor currentEditor = targetEditor.get();
     BasketballArticle newBasketballArticle = new BasketballArticle(headline, league, club);
 
-    return currentEditor.addArticle(newBasketballArticle);
+    return addArticleToEditor(newBasketballArticle, dni);
   }
 
   public boolean createF1Article(String dni, String headline, String racingTeam) {
 
-    if (!DniValidator.isValid(dni)) {
-      throw new IllegalArgumentException("There was a problem adding the DNI");
-    }
-
-    Optional<Editor> targetEditor = editorRepository.findEditorByDni(dni);
-
-    if (targetEditor.isEmpty()) {
-      return false;
-    }
-
-    Editor currentEditor = targetEditor.get();
     F1Article newF1Article = new F1Article(headline, racingTeam);
 
-    return currentEditor.addArticle(newF1Article);
+    return addArticleToEditor(newF1Article, dni);
   }
 
   public boolean createTennisArticle(String dni, String headline, String league, String player) {
 
-    if (!DniValidator.isValid(dni)) {
-      throw new IllegalArgumentException("There was a problem adding the DNI");
-    }
-
-    Optional<Editor> targetEditor = editorRepository.findEditorByDni(dni);
-
-    if (targetEditor.isEmpty()) {
-      return false;
-    }
-
-    Editor currentEditor = targetEditor.get();
     TennisArticle newTennisArticle = new TennisArticle(headline, league, player);
 
-    return currentEditor.addArticle(newTennisArticle);
+    return addArticleToEditor(newTennisArticle, dni);
   }
 
   public boolean createMotorBikeArticle(String dni, String headline, String team) {
 
-    if (!DniValidator.isValid(dni)) {
-      throw new IllegalArgumentException("There was a problem adding the DNI");
-    }
-
-    Optional<Editor> targetEditor = editorRepository.findEditorByDni(dni);
-
-    if (targetEditor.isEmpty()) {
-      return false;
-    }
-
-    Editor currentEditor = targetEditor.get();
     MotorBikeArticle newMotorBikeArticle = new MotorBikeArticle(headline, team);
 
-    return currentEditor.addArticle(newMotorBikeArticle);
+    return addArticleToEditor(newMotorBikeArticle, dni);
   }
 
   public boolean deleteArticle(String dni, String headline) {
