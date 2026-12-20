@@ -16,25 +16,58 @@ public class AddArticleMenu {
 
   public void menu() {
 
-    System.out.println(
-        """
-        Select an option ->
-        1 - Football
-        2 - Basketball
-        3 - F1
-        4 - Tennis
-        5 - MotorBike
-        0 - Cancel
-        """);
+    int option = 1;
+
+    while (option != 0) {
+
+      System.out.println(
+          """
+          Select an option ->
+          1 - Football
+          2 - Basketball
+          3 - F1
+          4 - Tennis
+          5 - MotorBike
+          0 - Cancel
+          """);
+
+      option = InputReader.readOption(input);
+
+      String result =
+          switch (option) {
+            case 1 -> createFootballArticle();
+            case 0 -> "Exiting...";
+            default -> "Invalid option";
+          };
+
+      System.out.println(result);
+    }
   }
 
-  private void createFootballArticle(String dni) {}
+  private String createFootballArticle() {
 
-  private void createBasketballArticle(String dni) {}
+    String dni = InputReader.readDni(input);
+    String headline = InputReader.readHeadline(input);
 
-  private void createF1Article(String dni) {}
+    System.out.println("League:");
+    String league = input.nextLine();
+    System.out.println("Club:");
+    String club = input.nextLine();
+    System.out.println("Player:");
+    String player = input.nextLine();
 
-  private void createTennisArticle(String dni) {}
+    if (articleService.createFootballArticle(dni, headline, league, club, player)) {
+      return "Football article created successfully";
+    } else {
+      return "There was a problem adding the article";
+    }
+  }
 
-  private void createMotorBikeArticle(String dni) {}
+  private void createBasketballArticle() {}
+
+  private void createF1Article() {}
+
+  private void createTennisArticle() {}
+
+  private void createMotorBikeArticle() {}
 }

@@ -15,4 +15,14 @@ public final class InputReader {
     System.out.println("Enter the headline:");
     return input.nextLine();
   }
+
+  public static int readOption(Scanner input) {
+    while (!input.hasNextInt()) {
+      System.out.println("Enter a number");
+      input.nextLine();
+    }
+    int option = input.nextInt();
+    input.nextLine();
+    return option;
+  }
 }
