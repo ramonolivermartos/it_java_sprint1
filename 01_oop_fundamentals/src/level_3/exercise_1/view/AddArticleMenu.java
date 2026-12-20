@@ -60,10 +60,14 @@ public class AddArticleMenu {
     System.out.println("Player:");
     String player = input.nextLine();
 
-    if (articleService.createFootballArticle(dni, headline, league, club, player)) {
-      return "Football article created successfully";
-    } else {
-      return "There was a problem adding the article";
+    try {
+      if (articleService.createFootballArticle(dni, headline, league, club, player)) {
+        return "Football article created successfully";
+      } else {
+        return "There was a problem adding the article";
+      }
+    } catch (IllegalArgumentException e) {
+      return e.getMessage();
     }
   }
 
@@ -77,10 +81,14 @@ public class AddArticleMenu {
     System.out.println("Club:");
     String club = input.nextLine();
 
-    if (articleService.createBasketballArticle(dni, headline, league, club)) {
-      return "Basketball article created successfully";
-    } else {
-      return "There was a problem adding the article";
+    try {
+      if (articleService.createBasketballArticle(dni, headline, league, club)) {
+        return "Basketball article created successfully";
+      } else {
+        return "There was a problem adding the article";
+      }
+    } catch (IllegalArgumentException e) {
+      return e.getMessage();
     }
   }
 
@@ -92,10 +100,14 @@ public class AddArticleMenu {
     System.out.println("Racing team:");
     String racingTeam = input.nextLine();
 
-    if (articleService.createF1Article(dni, headline, racingTeam)) {
-      return "F1 article created successfully";
-    } else {
-      return "There was a problem adding the article";
+    try {
+      if (articleService.createF1Article(dni, headline, racingTeam)) {
+        return "F1 article created successfully";
+      } else {
+        return "There was a problem adding the article";
+      }
+    } catch (IllegalArgumentException e) {
+      return e.getMessage();
     }
   }
 
@@ -109,10 +121,14 @@ public class AddArticleMenu {
     System.out.println("Player:");
     String player = input.nextLine();
 
-    if (articleService.createTennisArticle(dni, headline, league, player)) {
-      return "Tennis article created successfully";
-    } else {
-      return "There was a problem adding the article";
+    try {
+      if (articleService.createTennisArticle(dni, headline, league, player)) {
+        return "Tennis article created successfully";
+      } else {
+        return "There was a problem adding the article";
+      }
+    } catch (IllegalArgumentException e) {
+      return e.getMessage();
     }
   }
 
@@ -124,10 +140,14 @@ public class AddArticleMenu {
     System.out.println("Team:");
     String team = input.nextLine();
 
-    if (articleService.createMotorBikeArticle(dni, headline, team)) {
-      return "MotorBike article created successfully";
-    } else {
-      return "There was a problem adding the article";
+    try {
+      if (articleService.createMotorBikeArticle(dni, headline, team)) {
+        return "MotorBike article created successfully";
+      } else {
+        return "There was a problem adding the article";
+      }
+    } catch (IllegalArgumentException e) {
+      return e.getMessage();
     }
   }
 }
