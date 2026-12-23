@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" width="1200" height="280" role="img" aria-labelledby="t d">
-  <title id="t">IT Academy — Java Specialization · Sprint 1</title>
-  <desc id="d">Core Java foundations for advanced software development.</desc>
+  <title id="t">IT Academy — Java · OOP Fundamentals</title>
+  <desc id="d">Inheritance, polymorphism, and object-oriented design in Java.</desc>
   <defs>
     <clipPath id="card"><rect x="1" y="1" width="1198" height="278" rx="16"/></clipPath>
     <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
@@ -24,7 +24,7 @@
   </g>
   <g font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-weight="700">
     <text x="60" y="140" font-size="56" fill="#FAFAFA">IT Academy</text>
-    <text x="60" y="203" font-size="56" fill="#FACC15">Java Specialization · Sprint 1</text>
+    <text x="60" y="203" font-size="56" fill="#FACC15">Java · OOP Fundamentals</text>
   </g>
-  <text x="60" y="246" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="24" fill="#A3A3A3">Core Java foundations for advanced software development.</text>
+  <text x="60" y="246" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="24" fill="#A3A3A3">Inheritance, polymorphism, and object-oriented design in Java.</text>
 </svg>
